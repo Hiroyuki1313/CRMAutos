@@ -66,6 +66,7 @@ export class MySQLAutoRepository implements IAutoRepository {
       marca, modelo, anio, tipo, fotos_url, estado_logico, fecha_registro_inventario,
       version, kilometraje, numero_duenos, es_toma_avaluo,
       url_factura, url_tarjeta_circulacion, url_poliza_seguro, url_ine_propietario, url_contrato_compraventa,
+      url_doc_extra_1, url_doc_extra_2, url_doc_extra_3,
       folio_interno, vin, color, placas, precio_publicacion, precio_min_autorizado, precio_objetivo
     } = auto;
 
@@ -74,14 +75,16 @@ export class MySQLAutoRepository implements IAutoRepository {
         marca, modelo, anio, tipo, fotos_url, estado_logico, fecha_registro_inventario, fecha_creacion,
         version, kilometraje, numero_duenos, es_toma_avaluo,
         url_factura, url_tarjeta_circulacion, url_poliza_seguro, url_ine_propietario, url_contrato_compraventa,
+        url_doc_extra_1, url_doc_extra_2, url_doc_extra_3,
         folio_interno, vin, color, placas, precio_publicacion, precio_min_autorizado, precio_objetivo
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, NOW(), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, NOW(), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
         marca, modelo, anio, tipo, 
         (!fotos_url || (Array.isArray(fotos_url) && fotos_url.length === 0)) ? null : (typeof fotos_url === 'string' ? fotos_url : JSON.stringify(fotos_url)), 
         estado_logico, fecha_registro_inventario,
         version || null, kilometraje || 0, numero_duenos || 1, es_toma_avaluo ? 1 : 0,
         url_factura || null, url_tarjeta_circulacion || null, url_poliza_seguro || null, url_ine_propietario || null, url_contrato_compraventa || null,
+        url_doc_extra_1 || null, url_doc_extra_2 || null, url_doc_extra_3 || null,
         folio_interno || null, vin || null, color || null, placas || null,
         precio_publicacion || 0, precio_min_autorizado || 0, precio_objetivo || 0
       ]

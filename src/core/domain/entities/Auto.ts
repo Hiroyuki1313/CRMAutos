@@ -18,6 +18,9 @@ export interface Auto {
   url_poliza_seguro?: string;
   url_ine_propietario?: string;
   url_contrato_compraventa?: string;
+  url_doc_extra_1?: string;
+  url_doc_extra_2?: string;
+  url_doc_extra_3?: string;
 
   fotos_url?: string[] | string;
   estado_logico: EstadoLogicoAuto;
