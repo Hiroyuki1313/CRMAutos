@@ -220,4 +220,12 @@ export class MySQLVentaRepository implements IVentaRepository {
       origen_cliente: r.origen_cliente || 'piso'
     }));
   }
+
+  async updateSaleDate(id: number, fecha_venta: Date): Promise<boolean> {
+    const [result] = await pool.query<ResultSetHeader>(
+      'UPDATE ventas SET fecha_venta = ? WHERE id = ?',
+      [fecha_venta, id]
+    );
+    return result.affectedRows > 0;
+  }
 }

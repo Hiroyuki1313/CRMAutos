@@ -8,9 +8,10 @@ import {
   FileCheck,
   TrendingUp,
   Target,
-  ShieldCheck
+  ShieldCheck,
+  Pencil
 } from "lucide-react";
-import { getKPIAndUtilityReportAction } from "@/core/usecases/salesService";
+import { getKPIAndUtilityReportAction, updateSaleDateAction } from "@/core/usecases/salesService";
 import { CentroUtilidadTab } from "@/presentation/components/organisms/CentroUtilidadTab";
 import { KpisTab } from "@/presentation/components/organisms/KpisTab";
 import { MarketingTab } from "@/presentation/components/organisms/MarketingTab";
@@ -58,6 +59,25 @@ export function VentasClient({ vendedores }: VentasClientProps) {
   const [report, setReport] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState<'ventas' | 'utilidades' | 'kpis' | 'marketing'>('ventas');
+  const [updatingSaleId, setUpdatingSaleId] = useState<number | null>(null);
+
+  const handleUpdateSaleDate = async (saleId: number, newDate: string) => {
+    if (!newDate) return;
+    setUpdatingSaleId(saleId);
+    try {
+      const res = await updateSaleDateAction(saleId, newDate);
+      if (res.success) {
+        await fetchReport();
+      } else {
+        alert(res.error || "No se pudo actualizar la fecha de venta.");
+      }
+    } catch (e) {
+      console.error(e);
+      alert("Error al actualizar la fecha de venta.");
+    } finally {
+      setUpdatingSaleId(null);
+    }
+  };
 
   const fetchReport = async () => {
     setLoading(true);
@@ -273,7 +293,32 @@ export function VentasClient({ vendedores }: VentasClientProps) {
                             const margin = item.precio_venta - item.costo_acondicionamiento;
                             return (
                               <tr key={item.id} className="border-b border-slate-100 text-slate-600 hover:bg-slate-50/50 transition-colors">
-                                <td className="py-3 whitespace-nowrap">{new Date(item.fecha_venta).toLocaleDateString("es-MX")}</td>
+                                <td className="py-3 whitespace-nowrap">
+                                  <div className="inline-flex items-center gap-1.5">
+                                    <span>{new Date(item.fecha_venta).toLocaleDateString("es-MX")}</span>
+                                    {updatingSaleId === item.id ? (
+                                      <Loader2 className="size-3.5 animate-spin text-indigo-600 no-print" />
+                                    ) : (
+                                      <label
+                                        className="relative inline-flex items-center justify-center p-1 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 cursor-pointer transition-colors no-print"
+                                        title="Editar fecha de venta"
+                                      >
+                                        <Pencil className="size-3.5" />
+                                        <input
+                                          type="date"
+                                          defaultValue={new Date(item.fecha_venta).toISOString().split("T")[0]}
+                                          onClick={(e) => {
+                                            try {
+                                              (e.currentTarget as HTMLInputElement).showPicker?.();
+                                            } catch {}
+                                          }}
+                                          onChange={(e) => handleUpdateSaleDate(item.id, e.target.value)}
+                                          className="absolute inset-0 opacity-0 w-full h-full cursor-pointer"
+                                        />
+                                      </label>
+                                    )}
+                                  </div>
+                                </td>
                                 <td className="py-3 font-bold text-slate-900">
                                   {item.marca} {item.modelo} <span className="text-[8px] font-bold text-slate-400">#{item.id_auto}</span>
                                 </td>

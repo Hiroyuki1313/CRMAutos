@@ -109,6 +109,28 @@ function buildRentabilidades(autos: any[], ventas: any[]): any[] {
   return autos.map(a => calc.calcularRentabilidad(a, salesMap.get(a.id)?.precio_venta, salesMap.get(a.id)?.fecha_venta));
 }
 
+export async function updateSaleDateAction(id_venta: number, fecha_venta_str: string) {
+  const session = await getSession();
+  if (!session || !['director', 'gerente'].includes(session.role)) {
+    return { error: 'No autorizado. Solo dirección y gerencia pueden modificar la fecha de venta.' };
+  }
+  if (!id_venta || !fecha_venta_str) {
+    return { error: 'ID de venta y fecha son obligatorios.' };
+  }
+  try {
+    const ventaRepo = new MySQLVentaRepository();
+    const updated = await ventaRepo.updateSaleDate(id_venta, new Date(fecha_venta_str));
+    if (!updated) {
+      return { error: 'No se encontró la venta seleccionada.' };
+    }
+    revalidatePath('/ventas');
+    return { success: true };
+  } catch (error: any) {
+    console.error('Error updating sale date:', error);
+    return { error: 'Error interno al actualizar la fecha de venta.' };
+  }
+}
+
 export async function getKPIAndUtilityReportAction(filters: VentaFilterParams) {
   const session = await getSession();
   if (!session || !['director', 'gerente'].includes(session.role)) return { error: 'No autorizado.' };
