@@ -14,9 +14,10 @@ interface Props {
   onClose: () => void;
   apartado: Apartado;
   onSuccess: () => void;
+  canEditFechaVenta?: boolean;
 }
 
-export function ConfirmarVentaModal({ isOpen, onClose, apartado, onSuccess }: Props) {
+export function ConfirmarVentaModal({ isOpen, onClose, apartado, onSuccess, canEditFechaVenta = false }: Props) {
   const [isPending, startTransition] = useTransition();
   const [auto, setAuto] = useState<Auto | null>(null);
   const [loadingAuto, setLoadingAuto] = useState(false);
@@ -98,9 +99,9 @@ export function ConfirmarVentaModal({ isOpen, onClose, apartado, onSuccess }: Pr
   return (
     <div className="fixed inset-0 z-[110] flex items-center justify-center p-4 lg:p-8 animate-in fade-in duration-300">
       <div className="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" onClick={onClose} />
-      
+
       <div className="bg-white w-full max-w-2xl rounded-[2.5rem] shadow-2xl relative overflow-hidden flex flex-col animate-in slide-in-from-bottom-8 duration-500 max-h-[95vh]">
-        
+
         {/* Header */}
         <div className="px-8 pt-8 pb-6 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
           <div className="flex items-center gap-4">
@@ -119,7 +120,7 @@ export function ConfirmarVentaModal({ isOpen, onClose, apartado, onSuccess }: Pr
 
         {/* Body */}
         <div className="flex-1 overflow-y-auto p-8 custom-scrollbar">
-          
+
           {error && (
             <div className="mb-6 bg-red-500/10 border border-red-500/30 text-red-600 p-4 rounded-2xl text-xs font-bold flex items-center gap-3">
               <span>{error}</span>
@@ -133,7 +134,7 @@ export function ConfirmarVentaModal({ isOpen, onClose, apartado, onSuccess }: Pr
             </div>
           ) : auto ? (
             <div className="flex flex-col gap-8">
-              
+
               {/* Resumen del Cliente y Vehículo */}
               <div className="flex justify-between items-center bg-slate-50 p-6 rounded-3xl border border-slate-100">
                 <div className="flex flex-col gap-1.5">
@@ -164,7 +165,7 @@ export function ConfirmarVentaModal({ isOpen, onClose, apartado, onSuccess }: Pr
                     <span>Adquisición / Costo Base</span>
                     <span className="text-slate-900">{format(autoFinancialCalculator.calculateBaseCost(auto))}</span>
                   </div>
-                  
+
                   {getConditioningBreakdown(auto).length > 0 ? (
                     <>
                       <div className="border-t border-dashed border-slate-100 my-1" />
@@ -195,7 +196,7 @@ export function ConfirmarVentaModal({ isOpen, onClose, apartado, onSuccess }: Pr
                   <label className="text-[8px] font-black uppercase tracking-widest text-slate-400 ml-1">Precio de Venta Final</label>
                   <div className="flex items-center bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3.5 focus-within:border-indigo-500 focus-within:bg-white transition-all shadow-sm">
                     <DollarSign className="size-4 text-slate-400 mr-2" />
-                    <input 
+                    <input
                       type="number"
                       value={precioVenta}
                       onChange={(e) => setPrecioVenta(e.target.value)}
@@ -207,15 +208,28 @@ export function ConfirmarVentaModal({ isOpen, onClose, apartado, onSuccess }: Pr
 
                 <div className="flex flex-col gap-2">
                   <label className="text-[8px] font-black uppercase tracking-widest text-slate-400 ml-1">Fecha Oficial de la Venta</label>
-                  <div className="flex items-center bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3.5 focus-within:border-indigo-500 focus-within:bg-white transition-all shadow-sm">
+                  <div className={`flex items-center border rounded-2xl px-4 py-3.5 transition-all shadow-sm ${
+                    canEditFechaVenta
+                      ? "bg-slate-50 border-slate-200 focus-within:border-indigo-500 focus-within:bg-white"
+                      : "bg-slate-100 border-slate-200 opacity-75 cursor-not-allowed"
+                  }`}>
                     <Calendar className="size-4 text-slate-400 mr-3" />
-                    <input 
+                    <input
                       type="date"
                       value={fechaVenta}
-                      onChange={(e) => setFechaVenta(e.target.value)}
-                      className="bg-transparent border-none outline-none text-xs font-bold w-full text-slate-900"
+                      onChange={(e) => {
+                        if (canEditFechaVenta) setFechaVenta(e.target.value);
+                      }}
+                      disabled={!canEditFechaVenta}
+                      readOnly={!canEditFechaVenta}
+                      className="bg-transparent border-none outline-none text-xs font-bold w-full text-slate-900 disabled:cursor-not-allowed"
                     />
                   </div>
+                  {!canEditFechaVenta && (
+                    <span className="text-[10px] text-slate-400 font-medium ml-1">
+                      Solo gerente o coordinador puede modificar la fecha.
+                    </span>
+                  )}
                 </div>
               </div>
 
@@ -226,15 +240,15 @@ export function ConfirmarVentaModal({ isOpen, onClose, apartado, onSuccess }: Pr
 
         {/* Footer Actions */}
         <div className="p-8 border-t border-slate-100 bg-slate-50/50 flex gap-4">
-          <button 
-            onClick={onClose} 
+          <button
+            onClick={onClose}
             disabled={isPending}
             className="px-6 py-4 rounded-2xl text-slate-400 font-bold hover:text-slate-600 hover:bg-slate-100 transition-all text-xs uppercase tracking-widest"
           >
             Cancelar
           </button>
-          
-          <button 
+
+          <button
             onClick={handleConfirm}
             disabled={isPending || !auto}
             className="flex-1 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white font-extrabold text-xs uppercase tracking-widest py-4 rounded-2xl shadow-xl shadow-emerald-600/10 flex justify-center items-center gap-2"
@@ -243,7 +257,7 @@ export function ConfirmarVentaModal({ isOpen, onClose, apartado, onSuccess }: Pr
               <Loader2 className="animate-spin size-4" />
             ) : (
               <>
-                <CheckCircle2 className="size-4" /> 
+                <CheckCircle2 className="size-4" />
                 Confirmar Venta y Traspasar Cliente
               </>
             )}

@@ -12,8 +12,8 @@ import { revalidatePath } from "next/cache";
 
 export async function getSalesReportAction(filters: VentaFilterParams) {
   const session = await getSession();
-  if (!session || session.role !== 'director') {
-    return { error: 'No autorizado. Solo dirección puede consultar este reporte.' };
+  if (!session || !['director', 'gerente'].includes(session.role)) {
+    return { error: 'No autorizado. Solo dirección y gerencia pueden consultar este reporte.' };
   }
 
   try {
@@ -28,8 +28,8 @@ export async function getSalesReportAction(filters: VentaFilterParams) {
 
 export async function createSaleAction(prevState: any, formData: FormData) {
   const session = await getSession();
-  if (!session || session.role !== 'director') {
-    return { error: 'No autorizado. Solo personal de dirección puede registrar ventas.' };
+  if (!session || !['director', 'gerente'].includes(session.role)) {
+    return { error: 'No autorizado. Solo personal de dirección o gerencia puede registrar ventas.' };
   }
 
   const id_auto = parseInt(formData.get('id_auto') as string, 10);
@@ -50,7 +50,7 @@ export async function createSaleAction(prevState: any, formData: FormData) {
     }
 
     // Compile subtotal conditioning cost dynamically on the server
-    const costo_acondicionamiento = 
+    const costo_acondicionamiento =
       Number(auto.acondicionamiento_llantas || 0) +
       Number(auto.acondicionamiento_pintura || 0) +
       Number(auto.acondicionamiento_mecanica || 0) +
@@ -84,16 +84,16 @@ export async function createSaleAction(prevState: any, formData: FormData) {
 
 export async function getSalesInitialDataAction() {
   const session = await getSession();
-  if (!session || session.role !== 'director') {
-    return { error: 'No autorizado. Solo personal directivo puede acceder a estos datos.' };
+  if (!session || !['director', 'gerente'].includes(session.role)) {
+    return { error: 'No autorizado. Solo personal directivo o gerencial puede acceder a estos datos.' };
   }
 
   try {
     const userRepo = new MySQLUserRepository();
     const vendedores = await userRepo.findAllEligibleForSales();
 
-    return { 
-      success: true, 
+    return {
+      success: true,
       vendedores: vendedores.map(u => ({ id: u.id, nombre: u.nombre }))
     };
   } catch (error) {
@@ -111,7 +111,7 @@ function buildRentabilidades(autos: any[], ventas: any[]): any[] {
 
 export async function getKPIAndUtilityReportAction(filters: VentaFilterParams) {
   const session = await getSession();
-  if (!session || session.role !== 'director') return { error: 'No autorizado.' };
+  if (!session || !['director', 'gerente'].includes(session.role)) return { error: 'No autorizado.' };
   try {
     const autos = await new MySQLAutoRepository().getAll();
     const salesReport = await new MySQLVentaRepository().getReport(filters);

@@ -3,15 +3,15 @@
 import { useState, useTransition, useRef, useEffect } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { 
-    Check, 
-    ChevronDown, 
-    Search, 
-    Car, 
-    User, 
-    Phone, 
-    Calendar, 
-    Clock, 
+import {
+    Check,
+    ChevronDown,
+    Search,
+    Car,
+    User,
+    Phone,
+    Calendar,
+    Clock,
     MoreHorizontal,
     Loader2,
     AlertCircle,
@@ -84,7 +84,7 @@ function MultiSelectDropdown({ options, selectedValues, onChange, placeholder = 
         }
     };
 
-    const filteredOptions = options.filter(opt => 
+    const filteredOptions = options.filter(opt =>
         opt.label.toLowerCase().includes(search.toLowerCase())
     );
 
@@ -164,7 +164,7 @@ interface Props {
 export function SeguimientosTable({ data, vendedores, canReassign = false, isDirector = false, role, currentUserId, canEditAll = false, title, subtitle }: Props) {
     const router = useRouter();
     const searchParams = useSearchParams();
-    
+
     // Read current params
     const q = searchParams.get('q') || "";
     const tab = searchParams.get('tab') || "todos";
@@ -369,10 +369,10 @@ export function SeguimientosTable({ data, vendedores, canReassign = false, isDir
 
     return (
         <div className="flex flex-col gap-6 w-full animate-in fade-in duration-700">
-            
+
             {/* Unified Minimizable Header */}
             <div className="flex flex-col bg-white rounded-[2.5rem] border border-slate-200 shadow-sm transition-all hover:shadow-md">
-                
+
                 {/* Row 1: Header (Always visible) */}
                 <div className="flex items-center justify-between p-6 lg:p-8">
                     <div className="flex items-center gap-6">
@@ -434,7 +434,7 @@ export function SeguimientosTable({ data, vendedores, canReassign = false, isDir
                     <div className="px-8 pb-8 flex flex-col gap-8 animate-in slide-in-from-top-4 duration-500">
                         {/* Ultra Simple Stacked Dropdown Filters - 2 Columns (Grouped) */}
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4 pt-8 border-t border-slate-100">
-                            
+
                             {/* Column 1: Date Selectors (Left side) */}
                             <div className="flex flex-col gap-4">
                                 {/* Row: Rango de Citas */}
@@ -444,15 +444,15 @@ export function SeguimientosTable({ data, vendedores, canReassign = false, isDir
                                         <span className="text-[10px] font-black uppercase tracking-widest text-slate-400">Rango de Citas</span>
                                     </div>
                                     <div className="flex items-center gap-2 flex-1">
-                                        <input 
-                                            type="date" 
+                                        <input
+                                            type="date"
                                             value={from}
                                             onChange={(e) => router.push(buildUrl({ from: e.target.value }))}
                                             className="bg-slate-50 border border-slate-200 rounded-xl py-2 px-4 text-[11px] font-bold text-slate-900 outline-none focus:ring-4 focus:ring-[var(--color-primary)]/5 transition-all w-40 shadow-sm"
                                         />
                                         <ArrowRight className="size-3 text-slate-300" />
-                                        <input 
-                                            type="date" 
+                                        <input
+                                            type="date"
                                             value={to}
                                             onChange={(e) => router.push(buildUrl({ to: e.target.value }))}
                                             className="bg-slate-50 border border-slate-200 rounded-xl py-2 px-4 text-[11px] font-bold text-slate-900 outline-none focus:ring-4 focus:ring-[var(--color-primary)]/5 transition-all w-40 shadow-sm"
@@ -467,15 +467,15 @@ export function SeguimientosTable({ data, vendedores, canReassign = false, isDir
                                         <span className="text-[10px] font-black uppercase tracking-widest text-slate-400">Fecha de Registro</span>
                                     </div>
                                     <div className="flex items-center gap-2 flex-1">
-                                        <input 
-                                            type="date" 
+                                        <input
+                                            type="date"
                                             value={fromAdded}
                                             onChange={(e) => router.push(buildUrl({ fromAdded: e.target.value }))}
                                             className="bg-slate-50 border border-slate-200 rounded-xl py-2 px-4 text-[11px] font-bold text-slate-900 outline-none focus:ring-4 focus:ring-emerald-500/5 transition-all w-40 shadow-sm"
                                         />
                                         <ArrowRight className="size-3 text-slate-300" />
-                                        <input 
-                                            type="date" 
+                                        <input
+                                            type="date"
                                             value={toAdded}
                                             onChange={(e) => router.push(buildUrl({ toAdded: e.target.value }))}
                                             className="bg-slate-50 border border-slate-200 rounded-xl py-2 px-4 text-[11px] font-bold text-slate-900 outline-none focus:ring-4 focus:ring-emerald-500/5 transition-all w-40 shadow-sm"
@@ -490,15 +490,15 @@ export function SeguimientosTable({ data, vendedores, canReassign = false, isDir
                                         <span className="text-[10px] font-black uppercase tracking-widest text-slate-400">Próximo Seguimiento</span>
                                     </div>
                                     <div className="flex items-center gap-2 flex-1">
-                                        <input 
-                                            type="date" 
+                                        <input
+                                            type="date"
                                             value={fromFollowUp}
                                             onChange={(e) => router.push(buildUrl({ fromFollowUp: e.target.value }))}
                                             className="bg-slate-50 border border-slate-200 rounded-xl py-2 px-4 text-[11px] font-bold text-slate-900 outline-none focus:ring-4 focus:ring-indigo-500/5 transition-all w-40 shadow-sm"
                                         />
                                         <ArrowRight className="size-3 text-slate-300" />
-                                        <input 
-                                            type="date" 
+                                        <input
+                                            type="date"
                                             value={toFollowUp}
                                             onChange={(e) => router.push(buildUrl({ toFollowUp: e.target.value }))}
                                             className="bg-slate-50 border border-slate-200 rounded-xl py-2 px-4 text-[11px] font-bold text-slate-900 outline-none focus:ring-4 focus:ring-indigo-500/5 transition-all w-40 shadow-sm"
@@ -513,7 +513,7 @@ export function SeguimientosTable({ data, vendedores, canReassign = false, isDir
                                         <span className="text-[10px] font-black uppercase tracking-widest text-slate-400">Estado de Plazo</span>
                                     </div>
                                     <div className="flex-1">
-                                        <select 
+                                        <select
                                             value={tab}
                                             onChange={(e) => router.push(buildUrl({ tab: e.target.value }))}
                                             className="bg-slate-50 border border-slate-200 rounded-xl py-2 px-4 text-[11px] font-bold text-slate-900 outline-none focus:ring-4 focus:ring-red-500/5 transition-all cursor-pointer shadow-sm appearance-none w-full max-w-[340px]"
@@ -624,30 +624,30 @@ export function SeguimientosTable({ data, vendedores, canReassign = false, isDir
 
                         {/* Actions Row */}
                         <div className="flex flex-wrap items-center pt-6 border-t border-slate-100 gap-4 justify-center md:justify-start">
-                            <button 
+                            <button
                                 onClick={() => router.push('/apartados')}
                                 className="px-8 py-3.5 rounded-2xl bg-red-50 text-red-500 hover:bg-red-100 text-[10px] font-black uppercase tracking-widest transition-all border border-red-100 cursor-pointer"
                             >
                                 Limpiar Filtros
                             </button>
 
-                                <button 
-                                    onClick={handleShareLink}
-                                    className={`px-8 py-3.5 rounded-2xl text-[10px] font-black uppercase tracking-widest transition-all border flex items-center gap-2 cursor-pointer ${copied ? 'bg-emerald-50 border-emerald-200 text-emerald-600 shadow-sm' : 'bg-indigo-50 border-indigo-100 text-indigo-600 hover:bg-indigo-100'}`}
-                                >
-                                    <Share2 className="size-3.5" />
-                                    <span>{copied ? '¡Enlace Copiado!' : 'Compartir Consulta'}</span>
-                                </button>
+                            <button
+                                onClick={handleShareLink}
+                                className={`px-8 py-3.5 rounded-2xl text-[10px] font-black uppercase tracking-widest transition-all border flex items-center gap-2 cursor-pointer ${copied ? 'bg-emerald-50 border-emerald-200 text-emerald-600 shadow-sm' : 'bg-indigo-50 border-indigo-100 text-indigo-600 hover:bg-indigo-100'}`}
+                            >
+                                <Share2 className="size-3.5" />
+                                <span>{copied ? '¡Enlace Copiado!' : 'Compartir Consulta'}</span>
+                            </button>
 
-                                <button 
-                                    onClick={handleGenerateReport}
-                                    className="px-8 py-3.5 rounded-2xl bg-slate-900 border border-slate-900 text-white hover:bg-slate-800 text-[10px] font-black uppercase tracking-widest transition-all flex items-center gap-2 cursor-pointer shadow-sm hover:shadow-md"
-                                >
-                                    <FileDown className="size-3.5" />
-                                    <span>Generar Reporte PDF</span>
-                                </button>
-                            </div>
+                            <button
+                                onClick={handleGenerateReport}
+                                className="px-8 py-3.5 rounded-2xl bg-slate-900 border border-slate-900 text-white hover:bg-slate-800 text-[10px] font-black uppercase tracking-widest transition-all flex items-center gap-2 cursor-pointer shadow-sm hover:shadow-md"
+                            >
+                                <FileDown className="size-3.5" />
+                                <span>Generar Reporte PDF</span>
+                            </button>
                         </div>
+                    </div>
                 )}
             </div>
 
@@ -680,10 +680,10 @@ export function SeguimientosTable({ data, vendedores, canReassign = false, isDir
                                     else if (col.id === 'probabilidad') width = "55px";
                                     else if (col.id === 'origen') width = "60px";
                                     else if (col.id === 'acudio' || col.id === 'demo' || col.id === 'cotizacion_realizada' || col.id === 'apartado') width = "45px";
-                                    
+
                                     return (
-                                        <th 
-                                            key={col.id} 
+                                        <th
+                                            key={col.id}
                                             style={{ width }}
                                             className="px-1 py-4 text-[8px] font-black uppercase tracking-tight text-slate-600 border-x-2 border-b-2 border-slate-400 bg-slate-100 shadow-[inset_0_-1px_0_rgba(0,0,0,0.1)] whitespace-normal break-words leading-tight"
                                         >
@@ -713,308 +713,308 @@ export function SeguimientosTable({ data, vendedores, canReassign = false, isDir
                                             }
                                         }
                                     }
-                                } catch {}
+                                } catch { }
 
                                 return (
-                                <tr key={row.id_venta} className="group hover:bg-slate-50 transition-colors">
-                                    <td className="px-1 py-3 border-2 border-slate-400 whitespace-normal break-words overflow-hidden">
-                                        <span className="text-[10px] font-bold text-slate-300">#{row.id_venta}</span>
-                                    </td>
-                                    <td className="px-1 py-3 border-2 border-slate-400 whitespace-normal break-words overflow-hidden">
-                                        <div className="flex flex-col gap-0.5">
-                                            <span className="text-[9px] font-black text-slate-900">{new Date(row.fecha_registro_prospecto || row.fecha_actualizacion!).toLocaleDateString('es-MX', { day: '2-digit', month: 'short' })}</span>
-                                            <span className="text-[8px] text-slate-400 font-bold uppercase">{new Date(row.fecha_registro_prospecto || row.fecha_actualizacion!).toLocaleDateString('es-MX', { year: 'numeric' })}</span>
-                                        </div>
-                                    </td>
-                                    <td className="px-1 py-3 border-2 border-slate-400 whitespace-normal break-words overflow-hidden">
-                                         <div className="flex items-center justify-between gap-1 group/edit-container">
-                                            <button 
-                                                onClick={() => setSelectedProspecto(row)}
-                                                className="flex flex-col gap-0 group/link flex-1 overflow-hidden text-left"
-                                            >
-                                                <span className="text-[9px] font-black text-slate-900 group-hover/link:text-indigo-600 transition-colors uppercase leading-tight">{(row as any).cliente?.nombre || row.nombre_prospecto || 'Desconocido'}</span>
-                                            </button>
-                                            {row.id_cliente && (
-                                                <InlineEditableClientField 
-                                                    id_cliente={row.id_cliente} 
-                                                    field="nombre" 
-                                                    initialValue={(row as any).cliente?.nombre || ''} 
-                                                    isAuthorized={canReassign && canEditRow}
-                                                />
-                                            )}
-                                         </div>
-                                    </td>
-                                    <EditableVendedorCell 
-                                        key={`${row.id_venta}-vendedor-${row.id_vendedor}`}
-                                        id={row.id_venta} 
-                                        initialId={row.id_vendedor} 
-                                        initialName={row.nombre_vendedor}
-                                        vendedores={vendedores}
-                                        canReassign={canReassign}
-                                    />
-                                    <EditableCell 
-                                        key={`${row.id_venta}-fecha-${row.fecha_proximo_seguimiento?.toString()}`}
-                                        id={row.id_venta} 
-                                        field="fecha_proximo_seguimiento" 
-                                        initialValue={row.fecha_proximo_seguimiento ? new Date(row.fecha_proximo_seguimiento).toISOString().split('T')[0] : ''} 
-                                        type="date"
-                                        readOnly={!canEditRow}
-                                    />
-                                    <td className="px-1 py-3 border-2 border-slate-400 whitespace-normal break-words overflow-hidden">
-                                        <div className="flex flex-col gap-0.5 cursor-pointer group/note"
-                                             onClick={() => setSelectedApartadoForComments(row)}>
-                                            <span className="text-[9px] font-bold text-slate-700 leading-tight whitespace-normal break-words group-hover/note:text-indigo-600 transition-colors">
-                                                {lastNote || 'Sin acción'}
-                                            </span>
-                                        </div>
-                                    </td>
-                                    <EditableCell 
-                                        key={`${row.id_venta}-prox-cita-${row.fecha_proxima_cita?.toString()}`}
-                                        id={row.id_venta} 
-                                        field="fecha_proxima_cita" 
-                                        initialValue={row.fecha_proxima_cita 
-                                            ? new Date(new Date(row.fecha_proxima_cita).getTime() - (new Date(row.fecha_proxima_cita).getTimezoneOffset() * 60000)).toISOString().slice(0, 16) 
-                                            : ''} 
-                                        type="datetime-local"
-                                        readOnly={!canEditRow}
-                                    />
-                                    <td className="px-1 py-3 border-2 border-slate-400 whitespace-normal break-words overflow-hidden">
-                                        <EditablePhoneCell 
-                                            id_venta={row.id_venta}
-                                            id_cliente={row.id_cliente}
-                                            initialValue={(row as any).cliente?.telefono || row.telefono_prospecto || ''}
-                                            isAuthorized={canReassign && canEditRow}
-                                        />
-                                    </td>
-                                    <EditableProbabilidadCell 
-                                        key={`${row.id_venta}-prob-${row.probabilidad}`}
-                                        id_venta={row.id_venta} 
-                                        initialValue={row.probabilidad || 'Frio'} 
-                                        apartado={row}
-                                        onSelectVenta={(ap) => setSaleConfirmApartado(ap)}
-                                        readOnly={!canEditRow}
-                                    />
-                                    <td className="px-1 py-3 border-2 border-slate-400 whitespace-normal break-words overflow-hidden group/orig-cell">
-                                        <div className="relative">
-                                            <span className={`px-1 py-0.5 rounded-lg bg-slate-50 border border-slate-100 text-[7px] font-black text-slate-400 uppercase tracking-tight ${(canReassign && canEditRow) ? 'group-hover/orig-cell:hidden' : ''}`}>
-                                                {(row as any).cliente?.origen || row.origen_prospecto || 'Piso'}
-                                            </span>
-                                            {canReassign && canEditRow && (
-                                                <select 
-                                                    defaultValue={row.origen_prospecto || 'prospectos de piso'}
-                                                    onChange={(e) => updateApartadoFieldAction(row.id_venta, 'origen_prospecto', e.target.value)}
-                                                    className="bg-slate-50 border border-slate-200 rounded-lg p-1 text-[7px] font-black text-slate-900 w-full outline-none focus:ring-2 focus:ring-indigo-500/20 transition-all uppercase hidden group-hover/orig-cell:block appearance-none cursor-pointer"
-                                                >
-                                                    <option value="digital">Digital</option>
-                                                    <option value="prospecto del asesor">Prospecto del Asesor</option>
-                                                    <option value="base de datos">Base de Datos</option>
-                                                    <option value="prospecciones de cartera">Pros. Cartera</option>
-                                                    <option value="prospectos de piso">Pros. Piso</option>
-                                                    <option value="puntos de venta">Puntos de Venta</option>
-                                                    <option value="recomendados">Recomendados</option>
-                                                    <option value="redes sociales propias">Redes Propias</option>
-                                                    <option value="ofrecimiento a cliente">Ofrecimiento</option>
-                                                    <option value="volanteo y cabezeo (seguimineto)">Volanteo/Cabezeo</option>
-                                                </select>
-                                            )}
-                                        </div>
-                                    </td>
-                                    <td className="px-1 py-3 border-2 border-slate-400 whitespace-normal break-words overflow-hidden">
-                                        <div className="flex items-center gap-2 group/unit-cell">
-                                            <button 
-                                                onClick={() => canEditRow && setSelectedApartadoForVehicle(row.id_venta)}
-                                                onMouseEnter={(e) => handleMouseEnter(e, row.id_carro)}
-                                                onMouseLeave={handleMouseLeave}
-                                                className={`flex flex-col gap-0.5 text-left transition-all flex-1 min-w-0 ${!canEditRow ? 'cursor-default' : 'cursor-pointer'}`}
-                                            >
-                                                {row.id_carro ? (
-                                                    <>
-                                                        <span className="text-[9px] font-black text-slate-900 leading-tight break-words">{row.modelo}</span>
-                                                        <span className="text-[7px] text-slate-400 font-bold uppercase tracking-tight">{row.marca}</span>
-                                                    </>
-                                                ) : row.proximo_seguimiento_texto?.startsWith('[REGISTRO TEMPORAL]') ? (
-                                                    <>
-                                                        <span className="text-[9px] font-black text-indigo-600 leading-tight break-words uppercase">
-                                                            {row.proximo_seguimiento_texto.replace('[REGISTRO TEMPORAL]: ', '')}
-                                                        </span>
-                                                        <span className="text-[7px] text-indigo-400 font-bold uppercase tracking-tight">Interés Temporal</span>
-                                                    </>
-                                                ) : (
-                                                    <>
-                                                        <span className="text-[9px] font-black text-slate-900 leading-tight break-words">Sin unidad</span>
-                                                        <span className="text-[7px] text-slate-400 font-bold uppercase tracking-tight">S/M</span>
-                                                    </>
-                                                )}
-                                            </button>
-                                            {(row.id_carro || row.proximo_seguimiento_texto?.startsWith('[REGISTRO TEMPORAL]')) && canEditRow && (
-                                                <button 
-                                                    onClick={async (e) => {
-                                                        e.stopPropagation();
-                                                        if (row.id_carro) {
-                                                            await updateApartadoFieldAction(row.id_venta, 'id_carro', null);
-                                                        } else {
-                                                            // Clear temporal text
-                                                            await updateApartadoFieldAction(row.id_venta, 'proximo_seguimiento_texto', '');
-                                                        }
-                                                    }}
-                                                    className="p-1 rounded-lg text-slate-300 hover:text-red-500 opacity-0 group-hover/unit-cell:opacity-100 transition-all"
-                                                    title="Eliminar selección o registro temporal"
-                                                >
-                                                    <XCircle className="size-3" />
-                                                </button>
-                                            )}
-                                        </div>
-                                    </td>
-                                    <td className="px-2 py-3 border-2 border-slate-400 whitespace-normal break-words overflow-hidden">
-                                        <div className="flex items-center gap-1 group/av-cell">
-                                            {row.id_avaluo ? (
-                                                <>
-                                                    <Link 
-                                                        href={`/avaluos/${row.id_avaluo}`}
-                                                        className="text-emerald-600 font-black text-[8px] uppercase tracking-widest hover:underline flex-1"
-                                                    >
-                                                        <span>Ver Avalúo</span>
-                                                    </Link>
-                                                    {canEditRow && (
-                                                        <button 
-                                                            onClick={() => {
-                                                                if (confirm('¿Desvincular avalúo de este seguimiento?')) {
-                                                                    updateApartadoFieldAction(row.id_venta, 'id_avaluo', null);
-                                                                }
-                                                            }}
-                                                            className="p-1 text-slate-300 hover:text-red-500 opacity-0 group-hover/av-cell:opacity-100 transition-all"
-                                                        >
-                                                            <XCircle className="size-3" />
-                                                        </button>
-                                                    )}
-                                                </>
-                                            ) : canEditRow ? (
-                                                <button 
-                                                    onClick={() => setSelectedApartadoForAvaluo(row)}
-                                                    className="text-indigo-400 hover:text-indigo-600 font-black text-[7px] uppercase tracking-widest transition-all"
-                                                >
-                                                    + Registrar
-                                                </button>
-                                            ) : (
-                                                <span className="text-[7px] text-slate-300 font-bold uppercase tracking-widest italic">S/A</span>
-                                            )}
-                                        </div>
-                                    </td>
-                                    <td className="px-1 py-3 border-2 border-slate-400 whitespace-normal break-words overflow-hidden">
-                                        {(row as any).avaluo_monto_oferta ? (
-                                            <div className="flex flex-col">
-                                              <span className="text-[9px] font-black text-slate-900 leading-tight">
-                                                  {new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' }).format((row as any).avaluo_monto_oferta)}
-                                              </span>
-                                              <span className="text-[6px] text-emerald-500 font-bold uppercase tracking-tight leading-none">Oferta</span>
+                                    <tr key={row.id_venta} className="group hover:bg-slate-50 transition-colors">
+                                        <td className="px-1 py-3 border-2 border-slate-400 whitespace-normal break-words overflow-hidden">
+                                            <span className="text-[10px] font-bold text-slate-300">#{row.id_venta}</span>
+                                        </td>
+                                        <td className="px-1 py-3 border-2 border-slate-400 whitespace-normal break-words overflow-hidden">
+                                            <div className="flex flex-col gap-0.5">
+                                                <span className="text-[9px] font-black text-slate-900">{new Date(row.fecha_registro_prospecto || row.fecha_actualizacion!).toLocaleDateString('es-MX', { day: '2-digit', month: 'short' })}</span>
+                                                <span className="text-[8px] text-slate-400 font-bold uppercase">{new Date(row.fecha_registro_prospecto || row.fecha_actualizacion!).toLocaleDateString('es-MX', { year: 'numeric' })}</span>
                                             </div>
-                                        ) : (
-                                            <span className="text-[8px] font-bold text-slate-200 uppercase italic">S/O</span>
-                                        )}
-                                    </td>
-                                    <EditableCheckbox 
-                                        id={row.id_venta} 
-                                        field="acudio_cita" 
-                                        initialValue={row.acudio_cita} 
-                                        onceOnly={true} 
-                                        disabled={!canEditRow}
-                                        onToggle={async (val) => {
-                                            if (val && !row.fecha_primera_cita) {
-                                                await updateApartadoFieldAction(row.id_venta, 'fecha_primera_cita', new Date().toISOString().split('T')[0]);
-                                            }
-                                        }}
-                                    />
-                                    {row.acudio_cita ? (
-                                        <EditableCell 
-                                            id={row.id_venta} 
-                                            field="fecha_primera_cita" 
-                                            initialValue={row.fecha_primera_cita ? new Date(row.fecha_primera_cita).toISOString().split('T')[0] : ''} 
+                                        </td>
+                                        <td className="px-1 py-3 border-2 border-slate-400 whitespace-normal break-words overflow-hidden">
+                                            <div className="flex items-center justify-between gap-1 group/edit-container">
+                                                <button
+                                                    onClick={() => setSelectedProspecto(row)}
+                                                    className="flex flex-col gap-0 group/link flex-1 overflow-hidden text-left"
+                                                >
+                                                    <span className="text-[9px] font-black text-slate-900 group-hover/link:text-indigo-600 transition-colors uppercase leading-tight">{(row as any).cliente?.nombre || row.nombre_prospecto || 'Desconocido'}</span>
+                                                </button>
+                                                {row.id_cliente && (
+                                                    <InlineEditableClientField
+                                                        id_cliente={row.id_cliente}
+                                                        field="nombre"
+                                                        initialValue={(row as any).cliente?.nombre || ''}
+                                                        isAuthorized={canReassign && canEditRow}
+                                                    />
+                                                )}
+                                            </div>
+                                        </td>
+                                        <EditableVendedorCell
+                                            key={`${row.id_venta}-vendedor-${row.id_vendedor}`}
+                                            id={row.id_venta}
+                                            initialId={row.id_vendedor}
+                                            initialName={row.nombre_vendedor}
+                                            vendedores={vendedores}
+                                            canReassign={canReassign}
+                                        />
+                                        <EditableCell
+                                            key={`${row.id_venta}-fecha-${row.fecha_proximo_seguimiento?.toString()}`}
+                                            id={row.id_venta}
+                                            field="fecha_proximo_seguimiento"
+                                            initialValue={row.fecha_proximo_seguimiento ? new Date(row.fecha_proximo_seguimiento).toISOString().split('T')[0] : ''}
                                             type="date"
                                             readOnly={!canEditRow}
                                         />
-                                    ) : (
-                                        <td className="px-2 py-3 border-2 border-slate-400 whitespace-normal break-words">
-                                            <span className="text-[9px] font-bold text-slate-200 uppercase tracking-widest italic">Pendiente</span>
+                                        <td className="px-1 py-3 border-2 border-slate-400 whitespace-normal break-words overflow-hidden">
+                                            <div className="flex flex-col gap-0.5 cursor-pointer group/note"
+                                                onClick={() => setSelectedApartadoForComments(row)}>
+                                                <span className="text-[9px] font-bold text-slate-700 leading-tight whitespace-normal break-words group-hover/note:text-indigo-600 transition-colors">
+                                                    {lastNote || 'Sin acción'}
+                                                </span>
+                                            </div>
                                         </td>
-                                    )}
-                                    <EditableCheckbox id={row.id_venta} field="hizo_demo" initialValue={row.hizo_demo} onceOnly={true} disabled={!canEditRow} />
-                                    <FileUploadCell id={row.id_venta} field="cotizacion_url" initialUrl={row.cotizacion_url} readOnly={!canEditRow} />
-                                    <EditableCheckbox id={row.id_venta} field="cotizacion_realizada" initialValue={row.cotizacion_realizada || false} disabled={!canEditRow} />
-                                    <td className={`px-0.5 py-2 border-2 border-slate-400 whitespace-normal break-words ${canEditRow ? 'group/cred-cell' : ''}`}>
-                                        <div className="relative">
-                                            <div className={`text-[8px] font-black text-slate-700 uppercase px-1 ${canEditRow ? 'group-hover/cred-cell:hidden' : ''}`}>
-                                                {row.banco_financiera || 'Sin inst.'}
+                                        <EditableCell
+                                            key={`${row.id_venta}-prox-cita-${row.fecha_proxima_cita?.toString()}`}
+                                            id={row.id_venta}
+                                            field="fecha_proxima_cita"
+                                            initialValue={row.fecha_proxima_cita
+                                                ? new Date(new Date(row.fecha_proxima_cita).getTime() - (new Date(row.fecha_proxima_cita).getTimezoneOffset() * 60000)).toISOString().slice(0, 16)
+                                                : ''}
+                                            type="datetime-local"
+                                            readOnly={!canEditRow}
+                                        />
+                                        <td className="px-1 py-3 border-2 border-slate-400 whitespace-normal break-words overflow-hidden">
+                                            <EditablePhoneCell
+                                                id_venta={row.id_venta}
+                                                id_cliente={row.id_cliente}
+                                                initialValue={(row as any).cliente?.telefono || row.telefono_prospecto || ''}
+                                                isAuthorized={canReassign && canEditRow}
+                                            />
+                                        </td>
+                                        <EditableProbabilidadCell
+                                            key={`${row.id_venta}-prob-${row.probabilidad}`}
+                                            id_venta={row.id_venta}
+                                            initialValue={row.probabilidad || 'Frio'}
+                                            apartado={row}
+                                            onSelectVenta={(ap) => setSaleConfirmApartado(ap)}
+                                            readOnly={!canEditRow}
+                                        />
+                                        <td className="px-1 py-3 border-2 border-slate-400 whitespace-normal break-words overflow-hidden group/orig-cell">
+                                            <div className="relative">
+                                                <span className={`px-1 py-0.5 rounded-lg bg-slate-50 border border-slate-100 text-[7px] font-black text-slate-400 uppercase tracking-tight ${(canReassign && canEditRow) ? 'group-hover/orig-cell:hidden' : ''}`}>
+                                                    {(row as any).cliente?.origen || row.origen_prospecto || 'Piso'}
+                                                </span>
+                                                {canReassign && canEditRow && (
+                                                    <select
+                                                        defaultValue={row.origen_prospecto || 'prospectos de piso'}
+                                                        onChange={(e) => updateApartadoFieldAction(row.id_venta, 'origen_prospecto', e.target.value)}
+                                                        className="bg-slate-50 border border-slate-200 rounded-lg p-1 text-[7px] font-black text-slate-900 w-full outline-none focus:ring-2 focus:ring-indigo-500/20 transition-all uppercase hidden group-hover/orig-cell:block appearance-none cursor-pointer"
+                                                    >
+                                                        <option value="digital">Digital</option>
+                                                        <option value="prospecto del asesor">Prospecto del Asesor</option>
+                                                        <option value="base de datos">Base de Datos</option>
+                                                        <option value="prospecciones de cartera">Pros. Cartera</option>
+                                                        <option value="prospectos de piso">Pros. Piso</option>
+                                                        <option value="puntos de venta">Puntos de Venta</option>
+                                                        <option value="recomendados">Recomendados</option>
+                                                        <option value="redes sociales propias">Redes Propias</option>
+                                                        <option value="ofrecimiento a cliente">Ofrecimiento</option>
+                                                        <option value="volanteo y cabezeo (seguimineto)">Volanteo/Cabezeo</option>
+                                                    </select>
+                                                )}
                                             </div>
-                                            {canEditRow && (
-                                                <select 
-                                                    defaultValue={row.banco_financiera || ""}
-                                                    onChange={(e) => updateApartadoFieldAction(row.id_venta, 'banco_financiera', e.target.value)}
-                                                    className="bg-slate-50 border border-slate-200 rounded-lg p-1.5 text-[8px] font-black text-slate-900 w-full outline-none focus:ring-2 focus:ring-indigo-500/20 transition-all hidden group-hover/cred-cell:block appearance-none cursor-pointer"
+                                        </td>
+                                        <td className="px-1 py-3 border-2 border-slate-400 whitespace-normal break-words overflow-hidden">
+                                            <div className="flex items-center gap-2 group/unit-cell">
+                                                <button
+                                                    onClick={() => canEditRow && setSelectedApartadoForVehicle(row.id_venta)}
+                                                    onMouseEnter={(e) => handleMouseEnter(e, row.id_carro)}
+                                                    onMouseLeave={handleMouseLeave}
+                                                    className={`flex flex-col gap-0.5 text-left transition-all flex-1 min-w-0 ${!canEditRow ? 'cursor-default' : 'cursor-pointer'}`}
                                                 >
-                                                    <option value="">Ninguna</option>
-                                                    <option value="RAPIDAUTO">RapidAuto</option>
-                                                    <option value="CREDITOGO">Creditogo</option>
-                                                    <option value="SANTANDER">Santander</option>
-                                                    <option value="AFIRME">Afirme</option>
-                                                    <option value="BANCOMER">Bancomer</option>
-                                                    <option value="SCOTIABANK">Scotiabank</option>
-                                                    <option value="BANREGIO">Banregio</option>
-                                                    <option value="BANORTE">Banorte</option>
-                                                    <option value="CAJA POPULAR">Caja Popular</option>
-                                                    <option value="OTRO">Otro</option>
-                                                </select>
-                                            )}
-                                        </div>
-                                    </td>
-                                      <td className={`px-0.5 py-2 border-2 border-slate-400 whitespace-normal break-words ${canEditRow ? 'group/est-cell' : ''}`}>
-                                        <div className="relative">
-                                            <div className={`text-[8px] font-black text-slate-700 uppercase px-1 ${canEditRow ? 'group-hover/est-cell:hidden' : ''}`}>
-                                                {row.estatus_credito || 'frio'}
+                                                    {row.id_carro ? (
+                                                        <>
+                                                            <span className="text-[9px] font-black text-slate-900 leading-tight break-words">{row.modelo}</span>
+                                                            <span className="text-[7px] text-slate-400 font-bold uppercase tracking-tight">{row.marca}</span>
+                                                        </>
+                                                    ) : row.proximo_seguimiento_texto?.startsWith('[REGISTRO TEMPORAL]') ? (
+                                                        <>
+                                                            <span className="text-[9px] font-black text-indigo-600 leading-tight break-words uppercase">
+                                                                {row.proximo_seguimiento_texto.replace('[REGISTRO TEMPORAL]: ', '')}
+                                                            </span>
+                                                            <span className="text-[7px] text-indigo-400 font-bold uppercase tracking-tight">Interés Temporal</span>
+                                                        </>
+                                                    ) : (
+                                                        <>
+                                                            <span className="text-[9px] font-black text-slate-900 leading-tight break-words">Sin unidad</span>
+                                                            <span className="text-[7px] text-slate-400 font-bold uppercase tracking-tight">S/M</span>
+                                                        </>
+                                                    )}
+                                                </button>
+                                                {(row.id_carro || row.proximo_seguimiento_texto?.startsWith('[REGISTRO TEMPORAL]')) && canEditRow && (
+                                                    <button
+                                                        onClick={async (e) => {
+                                                            e.stopPropagation();
+                                                            if (row.id_carro) {
+                                                                await updateApartadoFieldAction(row.id_venta, 'id_carro', null);
+                                                            } else {
+                                                                // Clear temporal text
+                                                                await updateApartadoFieldAction(row.id_venta, 'proximo_seguimiento_texto', '');
+                                                            }
+                                                        }}
+                                                        className="p-1 rounded-lg text-slate-300 hover:text-red-500 opacity-0 group-hover/unit-cell:opacity-100 transition-all"
+                                                        title="Eliminar selección o registro temporal"
+                                                    >
+                                                        <XCircle className="size-3" />
+                                                    </button>
+                                                )}
                                             </div>
-                                            {canEditRow && (
-                                                <select 
-                                                    defaultValue={row.estatus_credito || 'pendiente respuesta'}
-                                                    onChange={(e) => updateApartadoFieldAction(row.id_venta, 'estatus_credito', e.target.value)}
-                                                    className="bg-slate-50 border border-slate-200 rounded-lg p-1.5 text-[8px] font-black text-slate-900 w-full outline-none focus:ring-2 focus:ring-indigo-500/20 transition-all uppercase hidden group-hover/est-cell:block appearance-none cursor-pointer"
-                                                >
-                                                    <option value="pendiente respuesta">Pendiente Respuesta</option>
-                                                    <option value="autorizado">Autorizado</option>
-                                                    <option value="preautorizado">Preautorizado</option>
-                                                    <option value="rechazado">Rechazado</option>
-                                                    <option value="condicionado">Condicionado</option>
-                                                </select>
-                                            )}
-                                        </div>
-                                    </td>
-                                    <td className={`px-0.5 py-2 border-2 border-slate-400 whitespace-normal break-words ${canEditRow ? 'group/pago-cell' : ''}`}>
-                                        <div className="relative">
-                                            <div className={`text-[8px] font-black text-slate-700 uppercase px-1 ${canEditRow ? 'group-hover/pago-cell:hidden' : ''}`}>
-                                                {row.metodo_pago || 'S/E'}
+                                        </td>
+                                        <td className="px-2 py-3 border-2 border-slate-400 whitespace-normal break-words overflow-hidden">
+                                            <div className="flex items-center gap-1 group/av-cell">
+                                                {row.id_avaluo ? (
+                                                    <>
+                                                        <Link
+                                                            href={`/avaluos/${row.id_avaluo}`}
+                                                            className="text-emerald-600 font-black text-[8px] uppercase tracking-widest hover:underline flex-1"
+                                                        >
+                                                            <span>Ver Avalúo</span>
+                                                        </Link>
+                                                        {canEditRow && (
+                                                            <button
+                                                                onClick={() => {
+                                                                    if (confirm('¿Desvincular avalúo de este seguimiento?')) {
+                                                                        updateApartadoFieldAction(row.id_venta, 'id_avaluo', null);
+                                                                    }
+                                                                }}
+                                                                className="p-1 text-slate-300 hover:text-red-500 opacity-0 group-hover/av-cell:opacity-100 transition-all"
+                                                            >
+                                                                <XCircle className="size-3" />
+                                                            </button>
+                                                        )}
+                                                    </>
+                                                ) : canEditRow ? (
+                                                    <button
+                                                        onClick={() => setSelectedApartadoForAvaluo(row)}
+                                                        className="text-indigo-400 hover:text-indigo-600 font-black text-[7px] uppercase tracking-widest transition-all"
+                                                    >
+                                                        + Registrar
+                                                    </button>
+                                                ) : (
+                                                    <span className="text-[7px] text-slate-300 font-bold uppercase tracking-widest italic">S/A</span>
+                                                )}
                                             </div>
-                                            {canEditRow && (
-                                                <select 
-                                                    defaultValue={row.metodo_pago || ''}
-                                                    onChange={(e) => updateApartadoFieldAction(row.id_venta, 'metodo_pago', e.target.value)}
-                                                    className="bg-slate-50 border border-slate-200 rounded-lg p-1.5 text-[8px] font-black text-slate-900 w-full outline-none focus:ring-2 focus:ring-indigo-500/20 transition-all uppercase hidden group-hover/pago-cell:block appearance-none cursor-pointer"
-                                                >
-                                                    <option value="">Seleccionar</option>
-                                                    <option value="contado">Contado</option>
-                                                    <option value="credito_bancario">Crédito</option>
-                                                </select>
+                                        </td>
+                                        <td className="px-1 py-3 border-2 border-slate-400 whitespace-normal break-words overflow-hidden">
+                                            {(row as any).avaluo_monto_oferta ? (
+                                                <div className="flex flex-col">
+                                                    <span className="text-[9px] font-black text-slate-900 leading-tight">
+                                                        {new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' }).format((row as any).avaluo_monto_oferta)}
+                                                    </span>
+                                                    <span className="text-[6px] text-emerald-500 font-bold uppercase tracking-tight leading-none">Oferta</span>
+                                                </div>
+                                            ) : (
+                                                <span className="text-[8px] font-bold text-slate-200 uppercase italic">S/O</span>
                                             )}
-                                        </div>
-                                    </td>
-                                    <EditableCell 
-                                        id={row.id_venta} 
-                                        field="monto_apartado" 
-                                        initialValue={row.monto_apartado || 0} 
-                                        type="number"
-                                        readOnly={!canEditRow}
-                                    />
-                                    <EditableCheckbox id={row.id_venta} field="apartado_realizado" initialValue={row.apartado_realizado || false} disabled={!canEditRow} />
-                                </tr>
-                            );
-                        })}
+                                        </td>
+                                        <EditableCheckbox
+                                            id={row.id_venta}
+                                            field="acudio_cita"
+                                            initialValue={row.acudio_cita}
+                                            onceOnly={true}
+                                            disabled={!canEditRow}
+                                            onToggle={async (val) => {
+                                                if (val && !row.fecha_primera_cita) {
+                                                    await updateApartadoFieldAction(row.id_venta, 'fecha_primera_cita', new Date().toISOString().split('T')[0]);
+                                                }
+                                            }}
+                                        />
+                                        {row.acudio_cita ? (
+                                            <EditableCell
+                                                id={row.id_venta}
+                                                field="fecha_primera_cita"
+                                                initialValue={row.fecha_primera_cita ? new Date(row.fecha_primera_cita).toISOString().split('T')[0] : ''}
+                                                type="date"
+                                                readOnly={!canEditRow}
+                                            />
+                                        ) : (
+                                            <td className="px-2 py-3 border-2 border-slate-400 whitespace-normal break-words">
+                                                <span className="text-[9px] font-bold text-slate-200 uppercase tracking-widest italic">Pendiente</span>
+                                            </td>
+                                        )}
+                                        <EditableCheckbox id={row.id_venta} field="hizo_demo" initialValue={row.hizo_demo} onceOnly={true} disabled={!canEditRow} />
+                                        <FileUploadCell id={row.id_venta} field="cotizacion_url" initialUrl={row.cotizacion_url} readOnly={!canEditRow} />
+                                        <EditableCheckbox id={row.id_venta} field="cotizacion_realizada" initialValue={row.cotizacion_realizada || false} disabled={!canEditRow} />
+                                        <td className={`px-0.5 py-2 border-2 border-slate-400 whitespace-normal break-words ${canEditRow ? 'group/cred-cell' : ''}`}>
+                                            <div className="relative">
+                                                <div className={`text-[8px] font-black text-slate-700 uppercase px-1 ${canEditRow ? 'group-hover/cred-cell:hidden' : ''}`}>
+                                                    {row.banco_financiera || 'Sin inst.'}
+                                                </div>
+                                                {canEditRow && (
+                                                    <select
+                                                        defaultValue={row.banco_financiera || ""}
+                                                        onChange={(e) => updateApartadoFieldAction(row.id_venta, 'banco_financiera', e.target.value)}
+                                                        className="bg-slate-50 border border-slate-200 rounded-lg p-1.5 text-[8px] font-black text-slate-900 w-full outline-none focus:ring-2 focus:ring-indigo-500/20 transition-all hidden group-hover/cred-cell:block appearance-none cursor-pointer"
+                                                    >
+                                                        <option value="">Ninguna</option>
+                                                        <option value="RAPIDAUTO">RapidAuto</option>
+                                                        <option value="CREDITOGO">Creditogo</option>
+                                                        <option value="SANTANDER">Santander</option>
+                                                        <option value="AFIRME">Afirme</option>
+                                                        <option value="BANCOMER">Bancomer</option>
+                                                        <option value="SCOTIABANK">Scotiabank</option>
+                                                        <option value="BANREGIO">Banregio</option>
+                                                        <option value="BANORTE">Banorte</option>
+                                                        <option value="CAJA POPULAR">Caja Popular</option>
+                                                        <option value="OTRO">Otro</option>
+                                                    </select>
+                                                )}
+                                            </div>
+                                        </td>
+                                        <td className={`px-0.5 py-2 border-2 border-slate-400 whitespace-normal break-words ${canEditRow ? 'group/est-cell' : ''}`}>
+                                            <div className="relative">
+                                                <div className={`text-[8px] font-black text-slate-700 uppercase px-1 ${canEditRow ? 'group-hover/est-cell:hidden' : ''}`}>
+                                                    {row.estatus_credito || 'frio'}
+                                                </div>
+                                                {canEditRow && (
+                                                    <select
+                                                        defaultValue={row.estatus_credito || 'pendiente respuesta'}
+                                                        onChange={(e) => updateApartadoFieldAction(row.id_venta, 'estatus_credito', e.target.value)}
+                                                        className="bg-slate-50 border border-slate-200 rounded-lg p-1.5 text-[8px] font-black text-slate-900 w-full outline-none focus:ring-2 focus:ring-indigo-500/20 transition-all uppercase hidden group-hover/est-cell:block appearance-none cursor-pointer"
+                                                    >
+                                                        <option value="pendiente respuesta">Pendiente Respuesta</option>
+                                                        <option value="autorizado">Autorizado</option>
+                                                        <option value="preautorizado">Preautorizado</option>
+                                                        <option value="rechazado">Rechazado</option>
+                                                        <option value="condicionado">Condicionado</option>
+                                                    </select>
+                                                )}
+                                            </div>
+                                        </td>
+                                        <td className={`px-0.5 py-2 border-2 border-slate-400 whitespace-normal break-words ${canEditRow ? 'group/pago-cell' : ''}`}>
+                                            <div className="relative">
+                                                <div className={`text-[8px] font-black text-slate-700 uppercase px-1 ${canEditRow ? 'group-hover/pago-cell:hidden' : ''}`}>
+                                                    {row.metodo_pago || 'S/E'}
+                                                </div>
+                                                {canEditRow && (
+                                                    <select
+                                                        defaultValue={row.metodo_pago || ''}
+                                                        onChange={(e) => updateApartadoFieldAction(row.id_venta, 'metodo_pago', e.target.value)}
+                                                        className="bg-slate-50 border border-slate-200 rounded-lg p-1.5 text-[8px] font-black text-slate-900 w-full outline-none focus:ring-2 focus:ring-indigo-500/20 transition-all uppercase hidden group-hover/pago-cell:block appearance-none cursor-pointer"
+                                                    >
+                                                        <option value="">Seleccionar</option>
+                                                        <option value="contado">Contado</option>
+                                                        <option value="credito_bancario">Crédito</option>
+                                                    </select>
+                                                )}
+                                            </div>
+                                        </td>
+                                        <EditableCell
+                                            id={row.id_venta}
+                                            field="monto_apartado"
+                                            initialValue={row.monto_apartado || 0}
+                                            type="number"
+                                            readOnly={!canEditRow}
+                                        />
+                                        <EditableCheckbox id={row.id_venta} field="apartado_realizado" initialValue={row.apartado_realizado || false} disabled={!canEditRow} />
+                                    </tr>
+                                );
+                            })}
                         </tbody>
                     </table>
                 </div>
@@ -1024,7 +1024,7 @@ export function SeguimientosTable({ data, vendedores, canReassign = false, isDir
                     <div className="flex items-center gap-6">
                         <div className="flex items-center gap-3">
                             <span className="text-[10px] font-black uppercase text-slate-400 tracking-widest">Mostrar</span>
-                            <select 
+                            <select
                                 value={pageSize}
                                 onChange={(e) => {
                                     setPageSize(Number(e.target.value));
@@ -1044,7 +1044,7 @@ export function SeguimientosTable({ data, vendedores, canReassign = false, isDir
                     </div>
 
                     <div className="flex items-center gap-2">
-                        <button 
+                        <button
                             disabled={currentPage === 1}
                             onClick={() => setCurrentPage(prev => prev - 1)}
                             className="px-4 py-2 rounded-xl bg-white border border-slate-200 text-[10px] font-black uppercase tracking-widest text-slate-600 hover:bg-slate-50 hover:text-slate-900 disabled:opacity-30 disabled:cursor-not-allowed transition-all shadow-sm"
@@ -1070,7 +1070,7 @@ export function SeguimientosTable({ data, vendedores, canReassign = false, isDir
                                 );
                             })}
                         </div>
-                        <button 
+                        <button
                             disabled={currentPage === totalPages}
                             onClick={() => setCurrentPage(prev => prev + 1)}
                             className="px-4 py-2 rounded-xl bg-white border border-slate-200 text-[10px] font-black uppercase tracking-widest text-slate-600 hover:bg-slate-50 hover:text-slate-900 disabled:opacity-30 disabled:cursor-not-allowed transition-all shadow-sm"
@@ -1110,11 +1110,11 @@ export function SeguimientosTable({ data, vendedores, canReassign = false, isDir
                                                 }
                                             }
                                         }
-                                    } catch {}
+                                    } catch { }
 
                                     return (
-                                        <tr 
-                                            key={row.id_venta} 
+                                        <tr
+                                            key={row.id_venta}
                                             onClick={() => setSelectedMobileApartado(row)}
                                             className="hover:bg-slate-50 cursor-pointer active:bg-slate-200/80 active:opacity-75 select-none transition-all duration-100"
                                         >
@@ -1138,8 +1138,8 @@ export function SeguimientosTable({ data, vendedores, canReassign = false, isDir
                                             </td>
                                             <td className="px-1 py-6 border-2 border-slate-400 text-center overflow-hidden">
                                                 <span className="text-[10.5px] font-bold text-slate-700 block">
-                                                    {row.fecha_proximo_seguimiento 
-                                                        ? new Date(row.fecha_proximo_seguimiento).toLocaleDateString('es-MX', { day: '2-digit', month: 'short' }) 
+                                                    {row.fecha_proximo_seguimiento
+                                                        ? new Date(row.fecha_proximo_seguimiento).toLocaleDateString('es-MX', { day: '2-digit', month: 'short' })
                                                         : '-'}
                                                 </span>
                                             </td>
@@ -1159,7 +1159,7 @@ export function SeguimientosTable({ data, vendedores, canReassign = false, isDir
                 {/* Mobile Pagination Controls */}
                 <div className="flex flex-col gap-3 p-4 bg-white rounded-3xl border border-slate-200 shadow-sm mt-2">
                     <div className="flex items-center justify-between">
-                        <button 
+                        <button
                             disabled={currentPage === 1}
                             onClick={() => setCurrentPage(prev => prev - 1)}
                             className="px-4 py-2 rounded-xl bg-slate-50 border border-slate-100 text-[9px] font-black uppercase tracking-widest text-slate-600 disabled:opacity-30 transition-all"
@@ -1169,7 +1169,7 @@ export function SeguimientosTable({ data, vendedores, canReassign = false, isDir
                         <span className="text-[9px] font-black text-slate-400 uppercase">
                             Pág. {currentPage} de {totalPages || 1}
                         </span>
-                        <button 
+                        <button
                             disabled={currentPage === totalPages || totalPages === 0}
                             onClick={() => setCurrentPage(prev => prev + 1)}
                             className="px-4 py-2 rounded-xl bg-slate-50 border border-slate-100 text-[9px] font-black uppercase tracking-widest text-slate-600 disabled:opacity-30 transition-all"
@@ -1180,7 +1180,7 @@ export function SeguimientosTable({ data, vendedores, canReassign = false, isDir
                     <div className="h-px bg-slate-100 w-full" />
                     <div className="flex items-center justify-between">
                         <span className="text-[9px] font-black uppercase text-slate-400 tracking-widest">Mostrar registros</span>
-                        <select 
+                        <select
                             value={pageSize}
                             onChange={(e) => {
                                 setPageSize(Number(e.target.value));
@@ -1197,7 +1197,7 @@ export function SeguimientosTable({ data, vendedores, canReassign = false, isDir
             </div>
 
             {/* Floating Popups */}
-            <VehicleDetailPopup 
+            <VehicleDetailPopup
                 auto={hoveredAuto}
                 anchorRect={anchorRect}
                 isVisible={isHovering}
@@ -1209,7 +1209,7 @@ export function SeguimientosTable({ data, vendedores, canReassign = false, isDir
             />
 
             {selectedApartadoForVehicle && (
-                <VehicleSelectorModal 
+                <VehicleSelectorModal
                     isOpen={true}
                     onClose={() => setSelectedApartadoForVehicle(null)}
                     onSelect={async (auto) => {
@@ -1226,7 +1226,7 @@ export function SeguimientosTable({ data, vendedores, canReassign = false, isDir
             )}
 
             {selectedApartadoForComments && (
-                <CommentsModal 
+                <CommentsModal
                     isOpen={true}
                     onClose={() => setSelectedApartadoForComments(null)}
                     id_venta={selectedApartadoForComments.id_venta}
@@ -1236,7 +1236,7 @@ export function SeguimientosTable({ data, vendedores, canReassign = false, isDir
             )}
 
             {selectedApartadoForAvaluo && (
-                <AvaluoRegistrationModal 
+                <AvaluoRegistrationModal
                     isOpen={true}
                     onClose={() => setSelectedApartadoForAvaluo(null)}
                     id_venta={selectedApartadoForAvaluo.id_venta}
@@ -1246,13 +1246,13 @@ export function SeguimientosTable({ data, vendedores, canReassign = false, isDir
                 />
             )}
 
-            <NuevoSeguimientoModal 
+            <NuevoSeguimientoModal
                 isOpen={isCreateModalOpen}
                 onClose={() => setIsCreateModalOpen(false)}
             />
 
             {selectedProspecto && (
-                <ProspectoDetailModal 
+                <ProspectoDetailModal
                     isOpen={true}
                     onClose={() => setSelectedProspecto(null)}
                     apartado={selectedProspecto}
@@ -1262,10 +1262,11 @@ export function SeguimientosTable({ data, vendedores, canReassign = false, isDir
             )}
 
             {saleConfirmApartado && (
-                <ConfirmarVentaModal 
+                <ConfirmarVentaModal
                     isOpen={true}
                     onClose={() => setSaleConfirmApartado(null)}
                     apartado={saleConfirmApartado}
+                    canEditFechaVenta={isDirector || role === 'gerente'}
                     onSuccess={() => {
                         setSaleConfirmApartado(null);
                         router.refresh();
@@ -1274,7 +1275,7 @@ export function SeguimientosTable({ data, vendedores, canReassign = false, isDir
             )}
 
             {selectedMobileApartado && (
-                <MobileSeguimientoModal 
+                <MobileSeguimientoModal
                     isOpen={true}
                     onClose={() => {
                         setSelectedMobileApartado(null);
@@ -1301,10 +1302,10 @@ function EditableCell({ id, field, initialValue, type, readOnly = false }: { id:
         if (readOnly || value === initialValue) return;
         startTransition(async () => {
             const res = await updateApartadoFieldAction(id, field, value);
-            if (res.success) { 
-                setSaved(true); 
+            if (res.success) {
+                setSaved(true);
                 router.refresh(); // Sync UI
-                setTimeout(() => setSaved(false), 2000); 
+                setTimeout(() => setSaved(false), 2000);
             }
         });
     };
@@ -1313,7 +1314,7 @@ function EditableCell({ id, field, initialValue, type, readOnly = false }: { id:
 
     const renderDisplay = () => {
         if (!value) return <span className="text-[8px] font-bold text-slate-300 uppercase tracking-widest">Sin fecha</span>;
-        
+
         const dateObj = new Date(value);
         if (isNaN(dateObj.getTime())) return <span className="text-[8px] font-bold text-slate-300">Formato inválido</span>;
 
@@ -1355,7 +1356,7 @@ function EditableCell({ id, field, initialValue, type, readOnly = false }: { id:
                         <div className="group-hover/cell:hidden">
                             {renderDisplay()}
                         </div>
-                        <input 
+                        <input
                             type={type}
                             value={value}
                             onChange={(e) => setValue(e.target.value)}
@@ -1364,7 +1365,7 @@ function EditableCell({ id, field, initialValue, type, readOnly = false }: { id:
                         />
                     </>
                 ) : type === 'textarea' ? (
-                    <textarea 
+                    <textarea
                         value={value}
                         onChange={(e) => setValue(e.target.value)}
                         onBlur={handleBlur}
@@ -1373,7 +1374,7 @@ function EditableCell({ id, field, initialValue, type, readOnly = false }: { id:
                         className="bg-transparent border-none outline-none text-xs font-medium text-slate-500 focus:text-slate-900 w-full resize-none placeholder:text-slate-200 focus:bg-slate-50 p-2 rounded-xl transition-all group-hover/cell:bg-slate-50/50"
                     />
                 ) : (
-                    <input 
+                    <input
                         type={type}
                         value={value}
                         onChange={(e) => setValue(e.target.value)}
@@ -1407,7 +1408,7 @@ function EditableCheckbox({ id, field, initialValue, onceOnly = false, onToggle,
     return (
         <td className="px-0.5 py-2 border-2 border-slate-400 text-center whitespace-normal break-words">
             <div className="flex items-center justify-center">
-                <input 
+                <input
                     type="checkbox"
                     checked={checked}
                     onChange={handleChange}
@@ -1452,7 +1453,7 @@ function EditableVendedorCell({ id, initialId, initialName, vendedores, canReass
                 <div className={`text-[8px] font-black text-slate-700 leading-tight group-hover/vendedor:hidden ${saved ? 'text-emerald-600' : ''}`}>
                     {initialName || 'Sin Asignar'}
                 </div>
-                <select 
+                <select
                     defaultValue={initialId}
                     onChange={handleChange}
                     disabled={isPending}
@@ -1482,12 +1483,12 @@ function EditablePhoneCell({ id_venta, id_cliente, initialValue, isAuthorized }:
         startTransition(async () => {
             // Update in Apartados (always)
             await updateApartadoFieldAction(id_venta, 'telefono_prospecto', value);
-            
+
             // Update in Clients (if exists)
             if (id_cliente) {
                 await updateClientFieldAction(id_cliente, 'telefono', value);
             }
-            
+
             setIsEditing(false);
             router.refresh();
         });
@@ -1496,7 +1497,7 @@ function EditablePhoneCell({ id_venta, id_cliente, initialValue, isAuthorized }:
     if (isAuthorized && isEditing) {
         return (
             <div className="flex items-center bg-white border border-indigo-200 rounded shadow-sm overflow-hidden min-w-[90px]">
-                <input 
+                <input
                     autoFocus
                     value={value}
                     onChange={e => setValue(StringFormatter.formatMexicanPhone(e.target.value))}
@@ -1510,7 +1511,7 @@ function EditablePhoneCell({ id_venta, id_cliente, initialValue, isAuthorized }:
     }
 
     return (
-        <span 
+        <span
             onClick={() => isAuthorized && setIsEditing(true)}
             className={`text-[8px] font-black whitespace-nowrap transition-colors ${isAuthorized ? 'hover:text-indigo-600 cursor-pointer text-slate-900' : 'text-slate-900'}`}
         >
@@ -1542,7 +1543,7 @@ function InlineEditableClientField({ id_cliente, field, initialValue, isAuthoriz
     if (isEditing) {
         return (
             <div className="flex items-center bg-white border border-indigo-200 rounded shadow-sm overflow-hidden w-full">
-                <input 
+                <input
                     autoFocus
                     value={value}
                     onChange={e => {
@@ -1559,7 +1560,7 @@ function InlineEditableClientField({ id_cliente, field, initialValue, isAuthoriz
     }
 
     return (
-        <button 
+        <button
             onClick={() => setIsEditing(true)}
             className="opacity-0 group-hover/edit-container:opacity-100 p-1 rounded hover:bg-slate-100 transition-all text-slate-300 hover:text-indigo-600 shrink-0"
             title="Editar campo"
@@ -1619,7 +1620,7 @@ function EditableProbabilidadCell({ id_venta, initialValue, apartado, onSelectVe
                             setValue(val);
                             startTransition(() => updateApartadoFieldAction(id_venta, 'probabilidad', val));
                         }
-                    }} 
+                    }}
                 />
             </div>
         </td>

@@ -7,15 +7,15 @@ export const dynamic = 'force-dynamic';
 
 export default async function VentasPage() {
   const session = await getSession();
-  
-  // Strict role guard: only 'director' has access
-  if (!session || session.role !== 'director') {
+
+  // Strict role guard: only 'director' and 'gerente' have access
+  if (!session || !['director', 'gerente'].includes(session.role)) {
     redirect("/inicio");
   }
 
   // Pre-load catalogs for sales filters
   const initialDataResult = await getSalesInitialDataAction();
-  
+
   if ("error" in initialDataResult) {
     return (
       <div className="p-8 bg-red-50 border border-red-100 rounded-3xl text-red-600 font-extrabold text-xs">
@@ -25,7 +25,7 @@ export default async function VentasPage() {
   }
 
   return (
-    <VentasClient 
+    <VentasClient
       vendedores={initialDataResult.vendedores || []}
     />
   );

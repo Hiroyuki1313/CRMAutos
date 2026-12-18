@@ -31,12 +31,12 @@ export function getNavItemsForRole(role?: string): NavItem[] {
     // Directorio restricted to manager/director
     if (item.href === "/clientes" && !['director', 'gerente'].includes(role || '')) return false;
 
-    // Ventas restricted to director only
-    if (item.href === "/ventas" && role !== "director") return false;
+    // Ventas restricted to director and gerente
+    if (item.href === "/ventas" && !['director', 'gerente'].includes(role || '')) return false;
 
     // Business Rule: 'Avalúos' is restricted for 'vendedor'
     if (item.href === "/avaluos" && role === "vendedor") return false;
-    
+
     return true;
   });
 }

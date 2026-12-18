@@ -1,10 +1,10 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { 
-  BarChart3, 
-  Printer, 
-  Loader2, 
+import {
+  BarChart3,
+  Printer,
+  Loader2,
   FileCheck,
   TrendingUp,
   Target,
@@ -21,28 +21,35 @@ interface VentasClientProps {
 }
 
 export function VentasClient({ vendedores }: VentasClientProps) {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+  const defaultFechaInicio = `${year}-${month}-01`;
+  const defaultFechaFin = `${year}-${month}-${day}`;
+
   // Filters State
-  const [fechaInicio, setFechaInicio] = useState("");
-  const [fechaFin, setFechaFin] = useState("");
-  
+  const [fechaInicio, setFechaInicio] = useState(defaultFechaInicio);
+  const [fechaFin, setFechaFin] = useState(defaultFechaFin);
+
   const [selectedVendedores, setSelectedVendedores] = useState<number[]>(
     vendedores.map(v => v.id)
   );
-  
+
   const [selectedTiposAuto, setSelectedTiposAuto] = useState<string[]>(
     ["sedan", "suv", "hatchback", "camion", "otro"]
   );
-  
+
   const [selectedOrigenesAuto, setSelectedOrigenesAuto] = useState<string[]>(
     ["toma", "directo"]
   );
 
   const clientOrigins = [
-    "digital", "prospecto del asesor", "base de datos", "prospecciones de cartera", 
-    "prospectos de piso", "puntos de venta", "recomendados", "redes sociales propias", 
+    "digital", "prospecto del asesor", "base de datos", "prospecciones de cartera",
+    "prospectos de piso", "puntos de venta", "recomendados", "redes sociales propias",
     "ofrecimiento a cliente", "volanteo y cabezeo (seguimineto)"
   ];
-  
+
   const [selectedOrigenesCliente, setSelectedOrigenesCliente] = useState<string[]>(
     clientOrigins
   );
@@ -153,11 +160,11 @@ export function VentasClient({ vendedores }: VentasClientProps) {
         </div>
       ) : (
         <div className="flex flex-col lg:flex-row gap-8 items-start w-full print-container">
-          
+
           {/* LADO IZQUIERDO: Parámetros y Filtros de Consulta Múltiple (no-print) */}
           {activeTab === 'ventas' && (
             <div className="w-full lg:w-[440px] xl:w-[480px] shrink-0 no-print">
-              <FilterPanel 
+              <FilterPanel
                 fechaInicio={fechaInicio}
                 setFechaInicio={setFechaInicio}
                 fechaFin={fechaFin}
@@ -178,17 +185,16 @@ export function VentasClient({ vendedores }: VentasClientProps) {
 
           {/* LADO DERECHO: Hoja Ejecutiva de Reporte */}
           <div className="flex-1 w-full print-sheet bg-white p-8 lg:p-12 border border-slate-200 shadow-lg rounded-[2.5rem] flex flex-col gap-8 min-h-[700px] justify-between">
-            
+
             {/* Tabs de Navegación (no-print) */}
             <div className="flex border-b border-slate-100 pb-px no-print overflow-x-auto gap-4 scrollbar-none">
               <button
                 type="button"
                 onClick={() => setActiveTab('ventas')}
-                className={`flex items-center gap-2 px-4 py-2 text-[10px] font-black uppercase tracking-wider transition-all border-b-2 -mb-px ${
-                  activeTab === 'ventas'
-                    ? 'border-indigo-600 text-indigo-600'
-                    : 'border-transparent text-slate-400 hover:text-slate-700'
-                }`}
+                className={`flex items-center gap-2 px-4 py-2 text-[10px] font-black uppercase tracking-wider transition-all border-b-2 -mb-px ${activeTab === 'ventas'
+                  ? 'border-indigo-600 text-indigo-600'
+                  : 'border-transparent text-slate-400 hover:text-slate-700'
+                  }`}
               >
                 <FileCheck className="size-4" />
                 Ventas y Transacciones
@@ -196,11 +202,10 @@ export function VentasClient({ vendedores }: VentasClientProps) {
               <button
                 type="button"
                 onClick={() => setActiveTab('utilidades')}
-                className={`flex items-center gap-2 px-4 py-2 text-[10px] font-black uppercase tracking-wider transition-all border-b-2 -mb-px ${
-                  activeTab === 'utilidades'
-                    ? 'border-indigo-600 text-indigo-600'
-                    : 'border-transparent text-slate-400 hover:text-slate-700'
-                }`}
+                className={`flex items-center gap-2 px-4 py-2 text-[10px] font-black uppercase tracking-wider transition-all border-b-2 -mb-px ${activeTab === 'utilidades'
+                  ? 'border-indigo-600 text-indigo-600'
+                  : 'border-transparent text-slate-400 hover:text-slate-700'
+                  }`}
               >
                 <ShieldCheck className="size-4" />
                 Centro de Utilidad
@@ -208,11 +213,10 @@ export function VentasClient({ vendedores }: VentasClientProps) {
               <button
                 type="button"
                 onClick={() => setActiveTab('kpis')}
-                className={`flex items-center gap-2 px-4 py-2 text-[10px] font-black uppercase tracking-wider transition-all border-b-2 -mb-px ${
-                  activeTab === 'kpis'
-                    ? 'border-indigo-600 text-indigo-600'
-                    : 'border-transparent text-slate-400 hover:text-slate-700'
-                }`}
+                className={`flex items-center gap-2 px-4 py-2 text-[10px] font-black uppercase tracking-wider transition-all border-b-2 -mb-px ${activeTab === 'kpis'
+                  ? 'border-indigo-600 text-indigo-600'
+                  : 'border-transparent text-slate-400 hover:text-slate-700'
+                  }`}
               >
                 <TrendingUp className="size-4" />
                 KPIs de Negocio
@@ -220,11 +224,10 @@ export function VentasClient({ vendedores }: VentasClientProps) {
               <button
                 type="button"
                 onClick={() => setActiveTab('marketing')}
-                className={`flex items-center gap-2 px-4 py-2 text-[10px] font-black uppercase tracking-wider transition-all border-b-2 -mb-px ${
-                  activeTab === 'marketing'
-                    ? 'border-indigo-600 text-indigo-600'
-                    : 'border-transparent text-slate-400 hover:text-slate-700'
-                }`}
+                className={`flex items-center gap-2 px-4 py-2 text-[10px] font-black uppercase tracking-wider transition-all border-b-2 -mb-px ${activeTab === 'marketing'
+                  ? 'border-indigo-600 text-indigo-600'
+                  : 'border-transparent text-slate-400 hover:text-slate-700'
+                  }`}
               >
                 <Target className="size-4" />
                 Marketing
@@ -427,47 +430,47 @@ function FilterPanel(props: FilterPanelProps) {
         <BarChart3 className="size-5 text-indigo-500" />
         <h3 className="font-extrabold text-sm text-slate-800 uppercase tracking-tight">Filtros de Consulta Múltiple (BI)</h3>
       </div>
-      
+
       {/* Date Filters Row */}
       <div className="flex flex-col gap-4 border-b border-slate-100 pb-5">
         <div className="flex flex-col gap-1.5">
           <label className="text-[8px] font-black uppercase tracking-widest text-slate-400 ml-1">Fecha de Venta (Desde)</label>
-          <input 
+          <input
             type="date"
             value={props.fechaInicio}
             onChange={(e) => props.setFechaInicio(e.target.value)}
-            className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs font-bold focus:outline-none focus:border-indigo-500" 
+            className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs font-bold focus:outline-none focus:border-indigo-500"
           />
         </div>
         <div className="flex flex-col gap-1.5">
           <label className="text-[8px] font-black uppercase tracking-widest text-slate-400 ml-1">Fecha de Venta (Hasta)</label>
-          <input 
+          <input
             type="date"
             value={props.fechaFin}
             onChange={(e) => props.setFechaFin(e.target.value)}
-            className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs font-bold focus:outline-none focus:border-indigo-500" 
+            className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs font-bold focus:outline-none focus:border-indigo-500"
           />
         </div>
       </div>
 
       {/* Grid de Checklist de 2 columnas internas */}
       <div className="grid grid-cols-2 gap-4">
-        
+
         {/* Section 1: Vendedores */}
         <div className="flex flex-col gap-3">
           <div className="flex flex-col gap-1 border-b border-slate-100 pb-1.5">
             <span className="text-[8px] font-black uppercase tracking-widest text-slate-900">Asesor Vendedor</span>
             <div className="flex items-center gap-1.5">
-              <button 
-                type="button" 
+              <button
+                type="button"
                 onClick={() => props.setSelectedVendedores(props.vendedores.map(v => v.id))}
                 className="text-[7px] font-black text-indigo-600 hover:text-indigo-800 uppercase tracking-wider"
               >
                 Todos
               </button>
               <span className="text-[7px] text-slate-300">|</span>
-              <button 
-                type="button" 
+              <button
+                type="button"
                 onClick={() => props.setSelectedVendedores([])}
                 className="text-[7px] font-black text-slate-400 hover:text-slate-600 uppercase tracking-wider"
               >
@@ -475,11 +478,11 @@ function FilterPanel(props: FilterPanelProps) {
               </button>
             </div>
           </div>
-          
+
           <div className="space-y-1.5 bg-slate-50 border border-slate-100 p-3 rounded-[1.2rem] w-full max-h-[180px] overflow-y-auto pr-1">
             {props.vendedores.map(v => (
               <label key={v.id} className="flex items-center gap-2 cursor-pointer group text-[11px] text-slate-700 font-bold hover:text-slate-900 transition-colors">
-                <input 
+                <input
                   type="checkbox"
                   checked={props.selectedVendedores.includes(v.id)}
                   onChange={() => toggleItem(props.selectedVendedores, props.setSelectedVendedores, v.id)}
@@ -496,16 +499,16 @@ function FilterPanel(props: FilterPanelProps) {
           <div className="flex flex-col gap-1 border-b border-slate-100 pb-1.5">
             <span className="text-[8px] font-black uppercase tracking-widest text-slate-900">Carrocería</span>
             <div className="flex items-center gap-1.5">
-              <button 
-                type="button" 
+              <button
+                type="button"
                 onClick={() => props.setSelectedTiposAuto(carTypes.map(c => c.value))}
                 className="text-[7px] font-black text-indigo-600 hover:text-indigo-800 uppercase tracking-wider"
               >
                 Todos
               </button>
               <span className="text-[7px] text-slate-300">|</span>
-              <button 
-                type="button" 
+              <button
+                type="button"
                 onClick={() => props.setSelectedTiposAuto([])}
                 className="text-[7px] font-black text-slate-400 hover:text-slate-600 uppercase tracking-wider"
               >
@@ -513,11 +516,11 @@ function FilterPanel(props: FilterPanelProps) {
               </button>
             </div>
           </div>
-          
+
           <div className="space-y-1.5 bg-slate-50 border border-slate-100 p-3 rounded-[1.2rem] w-full max-h-[180px] overflow-y-auto pr-1">
             {carTypes.map(c => (
               <label key={c.value} className="flex items-center gap-2 cursor-pointer group text-[11px] text-slate-700 font-bold hover:text-slate-900 transition-colors">
-                <input 
+                <input
                   type="checkbox"
                   checked={props.selectedTiposAuto.includes(c.value)}
                   onChange={() => toggleItem(props.selectedTiposAuto, props.setSelectedTiposAuto, c.value)}
@@ -534,16 +537,16 @@ function FilterPanel(props: FilterPanelProps) {
           <div className="flex flex-col gap-1 border-b border-slate-100 pb-1.5">
             <span className="text-[8px] font-black uppercase tracking-widest text-slate-900">Procedencia Unidad</span>
             <div className="flex items-center gap-1.5">
-              <button 
-                type="button" 
+              <button
+                type="button"
                 onClick={() => props.setSelectedOrigenesAuto(carOrigins.map(o => o.value))}
                 className="text-[7px] font-black text-indigo-600 hover:text-indigo-800 uppercase tracking-wider"
               >
                 Todos
               </button>
               <span className="text-[7px] text-slate-300">|</span>
-              <button 
-                type="button" 
+              <button
+                type="button"
                 onClick={() => props.setSelectedOrigenesAuto([])}
                 className="text-[7px] font-black text-slate-400 hover:text-slate-600 uppercase tracking-wider"
               >
@@ -551,11 +554,11 @@ function FilterPanel(props: FilterPanelProps) {
               </button>
             </div>
           </div>
-          
+
           <div className="space-y-1.5 bg-slate-50 border border-slate-100 p-3 rounded-[1.2rem] w-full max-h-[180px] overflow-y-auto pr-1">
             {carOrigins.map(o => (
               <label key={o.value} className="flex items-center gap-2 cursor-pointer group text-[11px] text-slate-700 font-bold hover:text-slate-900 transition-colors">
-                <input 
+                <input
                   type="checkbox"
                   checked={props.selectedOrigenesAuto.includes(o.value)}
                   onChange={() => toggleItem(props.selectedOrigenesAuto, props.setSelectedOrigenesAuto, o.value)}
@@ -572,16 +575,16 @@ function FilterPanel(props: FilterPanelProps) {
           <div className="flex flex-col gap-1 border-b border-slate-100 pb-1.5">
             <span className="text-[8px] font-black uppercase tracking-widest text-slate-900">Origen Cliente</span>
             <div className="flex items-center gap-1.5">
-              <button 
-                type="button" 
+              <button
+                type="button"
                 onClick={() => props.setSelectedOrigenesCliente(props.clientOrigins)}
                 className="text-[7px] font-black text-indigo-600 hover:text-indigo-800 uppercase tracking-wider"
               >
                 Todos
               </button>
               <span className="text-[7px] text-slate-300">|</span>
-              <button 
-                type="button" 
+              <button
+                type="button"
                 onClick={() => props.setSelectedOrigenesCliente([])}
                 className="text-[7px] font-black text-slate-400 hover:text-slate-600 uppercase tracking-wider"
               >
@@ -589,11 +592,11 @@ function FilterPanel(props: FilterPanelProps) {
               </button>
             </div>
           </div>
-          
+
           <div className="space-y-1.5 bg-slate-50 border border-slate-100 p-3 rounded-[1.2rem] w-full max-h-[220px] overflow-y-auto pr-1">
             {props.clientOrigins.map(o => (
               <label key={o} className="flex items-center gap-2 cursor-pointer group text-[11px] text-slate-700 font-bold hover:text-slate-900 transition-colors">
-                <input 
+                <input
                   type="checkbox"
                   checked={props.selectedOrigenesCliente.includes(o)}
                   onChange={() => toggleItem(props.selectedOrigenesCliente, props.setSelectedOrigenesCliente, o)}

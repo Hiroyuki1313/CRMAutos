@@ -242,6 +242,11 @@ export async function confirmSaleFromSeguimientoAction(id_venta: number, precio_
   const session = await getSession();
   if (!session) return { error: "No autorizado" };
 
+  const canModifySaleDate = ['director', 'gerente'].includes(session.role as string);
+  const effectiveFechaVenta = canModifySaleDate && fecha_venta_str
+    ? fecha_venta_str
+    : new Date().toISOString().split("T")[0];
+
   const conn = await pool.getConnection();
   try {
     await conn.beginTransaction();
@@ -359,7 +364,7 @@ export async function confirmSaleFromSeguimientoAction(id_venta: number, precio_
         id_auto,
         id_cliente,
         apartado.id_vendedor || session.userId,
-        new Date(fecha_venta_str),
+        new Date(effectiveFechaVenta),
         costo_acondicionamiento,
         precio_venta
       ]
