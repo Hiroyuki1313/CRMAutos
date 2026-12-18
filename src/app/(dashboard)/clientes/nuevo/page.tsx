@@ -10,7 +10,8 @@ import {
     Share2, 
     Thermometer,
     CheckCircle2,
-    AlertTriangle
+    AlertTriangle,
+    Car
 } from "lucide-react";
 import Link from "next/link";
 import { createClientAction, checkPhoneAction } from "./actions";
@@ -22,6 +23,7 @@ export default function NuevoClientePage() {
     const [error, setError] = useState<string | null>(null);
     const [pending, setPending] = useState(false);
     const [existingClient, setExistingClient] = useState<{ exists: boolean, name?: string, vendor?: string } | null>(null);
+    const [incluirAuto, setIncluirAuto] = useState(false);
 
     const handlePhoneBlur = async (e: React.FocusEvent<HTMLInputElement>) => {
         const phone = e.target.value.replace(/\D/g, ''); // Limpiar el número
@@ -41,6 +43,7 @@ export default function NuevoClientePage() {
         const formData = new FormData(e.currentTarget);
         formData.set('origen', origen);
         formData.set('probabilidad', probabilidad);
+        formData.set('incluir_auto', String(incluirAuto));
         
         const result = await createClientAction(formData);
         if (result?.error) {
@@ -212,6 +215,100 @@ export default function NuevoClientePage() {
                         />
                     </div>
 
+                </div>
+
+                {/* Sección opcional: Agregar Auto Vendido */}
+                <div className="bg-slate-50 border border-slate-200 rounded-[1.5rem] p-6 flex flex-col gap-5">
+                    <label className="flex items-center justify-between cursor-pointer select-none">
+                        <div className="flex items-center gap-3">
+                            <div className="size-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-emerald-600 shadow-sm">
+                                <Car className="size-5" />
+                            </div>
+                            <div className="flex flex-col">
+                                <span className="text-xs font-black text-slate-900">¿Agregar auto vendido de una vez?</span>
+                                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Opcional — Se registrará como vendido</span>
+                            </div>
+                        </div>
+                        <input
+                            type="checkbox"
+                            checked={incluirAuto}
+                            onChange={(e) => setIncluirAuto(e.target.checked)}
+                            className="size-5 accent-emerald-600 cursor-pointer"
+                        />
+                    </label>
+
+                    {incluirAuto && (
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-slate-200">
+                            <div className="flex flex-col gap-1.5">
+                                <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Marca</label>
+                                <input
+                                    name="auto_marca"
+                                    required={incluirAuto}
+                                    type="text"
+                                    placeholder="Ej. Nissan"
+                                    className="bg-white rounded-xl px-4 py-3 border border-slate-200 text-xs font-bold text-slate-900 outline-none focus:border-[var(--color-primary)]"
+                                />
+                            </div>
+                            <div className="flex flex-col gap-1.5">
+                                <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Modelo</label>
+                                <input
+                                    name="auto_modelo"
+                                    required={incluirAuto}
+                                    type="text"
+                                    placeholder="Ej. Sentra"
+                                    className="bg-white rounded-xl px-4 py-3 border border-slate-200 text-xs font-bold text-slate-900 outline-none focus:border-[var(--color-primary)]"
+                                />
+                            </div>
+                            <div className="flex flex-col gap-1.5">
+                                <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Año</label>
+                                <input
+                                    name="auto_anio"
+                                    required={incluirAuto}
+                                    type="number"
+                                    min={1990}
+                                    max={2030}
+                                    defaultValue={new Date().getFullYear()}
+                                    className="bg-white rounded-xl px-4 py-3 border border-slate-200 text-xs font-bold text-slate-900 outline-none focus:border-[var(--color-primary)]"
+                                />
+                            </div>
+                            <div className="flex flex-col gap-1.5">
+                                <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Carrocería</label>
+                                <select
+                                    name="auto_tipo"
+                                    defaultValue="sedan"
+                                    className="bg-white rounded-xl px-4 py-3 border border-slate-200 text-xs font-bold text-slate-900 outline-none focus:border-[var(--color-primary)]"
+                                >
+                                    <option value="sedan">Sedán</option>
+                                    <option value="suv">SUV / Crossover</option>
+                                    <option value="hatchback">Hatchback</option>
+                                    <option value="camion">Camión / Pickup</option>
+                                    <option value="otro">Otro</option>
+                                </select>
+                            </div>
+                            <div className="flex flex-col gap-1.5">
+                                <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Precio de Venta</label>
+                                <input
+                                    name="auto_precio_venta"
+                                    required={incluirAuto}
+                                    type="number"
+                                    min={1}
+                                    step="0.01"
+                                    placeholder="210000"
+                                    className="bg-white rounded-xl px-4 py-3 border border-slate-200 text-xs font-bold text-slate-900 outline-none focus:border-[var(--color-primary)]"
+                                />
+                            </div>
+                            <div className="flex flex-col gap-1.5">
+                                <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Fecha de Venta</label>
+                                <input
+                                    name="auto_fecha_venta"
+                                    required={incluirAuto}
+                                    type="date"
+                                    defaultValue={new Date().toISOString().split("T")[0]}
+                                    className="bg-white rounded-xl px-4 py-3 border border-slate-200 text-xs font-bold text-slate-900 outline-none focus:border-[var(--color-primary)]"
+                                />
+                            </div>
+                        </div>
+                    )}
                 </div>
 
                 {/* Submit Button */}
