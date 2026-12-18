@@ -63,7 +63,42 @@ export class MySQLClientRepository implements IClientRepository {
 
     query += ' ORDER BY c.id DESC';
     const [rows] = await pool.query<RowDataPacket[]>(query, params);
-    return rows as Cliente[];
+    const clients = rows as any[];
+
+    if (clients.length > 0) {
+      const clientIds = clients.map((c) => c.id);
+      const placeholders = clientIds.map(() => '?').join(',');
+      const [salesRows] = await pool.query<RowDataPacket[]>(
+        `SELECT v.id AS id_venta, v.id_cliente, v.id_auto, v.precio_venta, v.fecha_venta,
+                a.marca, a.modelo, a.anio
+         FROM ventas v
+         INNER JOIN autos a ON v.id_auto = a.id
+         WHERE v.id_cliente IN (${placeholders})
+         ORDER BY v.fecha_venta DESC, v.id DESC`,
+        clientIds
+      );
+
+      const salesByClient = new Map<number, any[]>();
+      for (const s of salesRows) {
+        const list = salesByClient.get(s.id_cliente) || [];
+        list.push({
+          id_venta: s.id_venta,
+          id_auto: s.id_auto,
+          marca: s.marca,
+          modelo: s.modelo,
+          anio: s.anio,
+          precio_venta: s.precio_venta,
+          fecha_venta: s.fecha_venta,
+        });
+        salesByClient.set(s.id_cliente, list);
+      }
+
+      for (const c of clients) {
+        c.autos_comprados = salesByClient.get(c.id) || [];
+      }
+    }
+
+    return clients as Cliente[];
   }
 
   async create(client: Omit<Cliente, 'id' | 'fecha_registro'>): Promise<number> {

@@ -26,6 +26,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { updateClientFieldAction } from "@/app/(dashboard)/apartados/actions";
+import { addSaleFromDirectorioAction } from "@/app/(dashboard)/clientes/actions";
 
 import { useSearchParams, useRouter } from "next/navigation";
 import { Search } from "lucide-react";
@@ -81,13 +82,54 @@ export default function ClientesTable({ data, vendedores, isDirector, canReassig
         { id: 'id',              label: 'ID',                visible: true  },
         { id: 'nombre',          label: 'Nombre',            visible: true  },
         { id: 'telefono',        label: 'Teléfono',          visible: true  },
+        { id: 'apartado',        label: 'Autos Comprados',   visible: true  },
         { id: 'origen',          label: 'Origen',            visible: true  },
-        { id: 'apartado',        label: 'Apartado',          visible: true  },
         { id: 'documentacion',   label: 'Documentos',        visible: true  },
         { id: 'seguimiento',     label: 'Próx. Seguimiento', visible: true  },
         { id: 'fecha_registro',  label: 'Registro',          visible: false },
         { id: 'vendedor',        label: 'Asesor',            visible: true  },
     ]);
+
+    const [addSaleClient, setAddSaleClient] = useState<any | null>(null);
+    const [saleMarca, setSaleMarca] = useState("");
+    const [saleModelo, setSaleModelo] = useState("");
+    const [saleAnio, setSaleAnio] = useState(String(new Date().getFullYear()));
+    const [saleTipo, setSaleTipo] = useState("sedan");
+    const [salePrecio, setSalePrecio] = useState("");
+    const [saleFecha, setSaleFecha] = useState(new Date().toISOString().split("T")[0]);
+    const [savingSale, setSavingSale] = useState(false);
+
+    const handleSaveSaleFromDirectorio = async (e: React.FormEvent) => {
+        e.preventDefault();
+        if (!addSaleClient) return;
+        setSavingSale(true);
+        try {
+            const res = await addSaleFromDirectorioAction({
+                id_cliente: addSaleClient.id,
+                id_vendedor: addSaleClient.id_vendedor,
+                marca: saleMarca,
+                modelo: saleModelo,
+                anio: parseInt(saleAnio, 10),
+                tipo: saleTipo,
+                precio_venta: parseFloat(salePrecio),
+                fecha_venta: saleFecha,
+            });
+            if (res.success) {
+                setAddSaleClient(null);
+                setSaleMarca("");
+                setSaleModelo("");
+                setSalePrecio("");
+                router.refresh();
+            } else {
+                alert(res.error || "No se pudo registrar la venta.");
+            }
+        } catch (err) {
+            console.error(err);
+            alert("Error al registrar la venta.");
+        } finally {
+            setSavingSale(false);
+        }
+    };
 
     const [showColumnPicker, setShowColumnPicker] = useState(false);
     const [showFilters, setShowFilters]           = useState(false);
@@ -354,27 +396,50 @@ export default function ClientesTable({ data, vendedores, isDirector, canReassig
                                                 </td>
                                             )}
 
+                                            {/* Autos Comprados */}
+                                            {isVisible('apartado') && (
+                                                <td className="px-2 py-3 border-2 border-slate-400 whitespace-normal break-words overflow-hidden">
+                                                    {client.autos_comprados && client.autos_comprados.length > 0 ? (
+                                                        <div className="flex flex-col gap-1">
+                                                            {client.autos_comprados.map((car: any) => (
+                                                                <Link
+                                                                    key={`${car.id_venta}-${car.id_auto}`}
+                                                                    href={`/auto/${car.id_auto}`}
+                                                                    className="inline-flex items-center gap-1 px-2 py-0.5 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 rounded-md border border-emerald-200 text-[9px] font-bold transition-colors w-fit"
+                                                                >
+                                                                    <Car className="size-3 shrink-0" />
+                                                                    <span className="truncate max-w-[140px]">
+                                                                        {car.marca} {car.modelo} {car.anio}
+                                                                    </span>
+                                                                </Link>
+                                                            ))}
+                                                        </div>
+                                                    ) : (
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => {
+                                                                setAddSaleClient(client);
+                                                                setSaleMarca("");
+                                                                setSaleModelo("");
+                                                                setSaleAnio(String(new Date().getFullYear()));
+                                                                setSaleTipo("sedan");
+                                                                setSalePrecio("");
+                                                                setSaleFecha(new Date().toISOString().split("T")[0]);
+                                                            }}
+                                                            className="inline-flex items-center gap-1 px-2 py-1 bg-indigo-50 text-indigo-600 hover:bg-indigo-100 rounded-md border border-indigo-200 text-[8px] font-black uppercase tracking-wider transition-colors"
+                                                        >
+                                                            <span>+ Agregar venta</span>
+                                                        </button>
+                                                    )}
+                                                </td>
+                                            )}
+
                                             {/* Origen */}
                                             {isVisible('origen') && (
                                                 <td className="px-2 py-3 border-2 border-slate-400 whitespace-normal break-words overflow-hidden">
                                                     <span className="px-2 py-1 rounded-md bg-slate-100 text-slate-600 text-[8px] font-black uppercase tracking-wider border border-slate-200 shadow-sm inline-block">
                                                         {client.origen}
                                                     </span>
-                                                </td>
-                                            )}
-
-
-                                            {/* Apartado */}
-                                            {isVisible('apartado') && (
-                                                <td className="px-2 py-3 border-2 border-slate-400 whitespace-normal break-words overflow-hidden">
-                                                    {client.tiene_apartado ? (
-                                                        <div className="flex items-center gap-1.5 px-2 py-1 bg-amber-50 text-amber-600 rounded-md border border-amber-200 text-[8px] font-black uppercase tracking-wider shadow-sm">
-                                                            <Car className="size-3" />
-                                                            <span>Apartado</span>
-                                                        </div>
-                                                    ) : (
-                                                        <span className="text-[8px] font-black text-slate-400 uppercase tracking-wider">Sin unidad</span>
-                                                    )}
                                                 </td>
                                             )}
 
@@ -533,6 +598,123 @@ export default function ClientesTable({ data, vendedores, isDirector, canReassig
                     </table>
                 </div>
             </div>
+
+            {addSaleClient && (
+                <div className="fixed inset-0 z-[120] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+                    <div className="bg-white w-full max-w-md rounded-3xl shadow-2xl border border-slate-100 overflow-hidden">
+                        <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
+                            <div>
+                                <h3 className="text-sm font-black text-slate-900">Agregar Venta a Cliente</h3>
+                                <p className="text-[11px] text-slate-500 font-medium">{addSaleClient.nombre}</p>
+                            </div>
+                            <button
+                                type="button"
+                                onClick={() => setAddSaleClient(null)}
+                                className="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-white"
+                            >
+                                ✕
+                            </button>
+                        </div>
+                        <form onSubmit={handleSaveSaleFromDirectorio} className="p-6 flex flex-col gap-4">
+                            <div className="grid grid-cols-2 gap-3">
+                                <div className="flex flex-col gap-1">
+                                    <label className="text-[10px] font-black uppercase tracking-wider text-slate-400">Marca</label>
+                                    <input
+                                        type="text"
+                                        required
+                                        value={saleMarca}
+                                        onChange={(e) => setSaleMarca(e.target.value)}
+                                        placeholder="Ej. Nissan"
+                                        className="px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-900 outline-none focus:border-indigo-500"
+                                    />
+                                </div>
+                                <div className="flex flex-col gap-1">
+                                    <label className="text-[10px] font-black uppercase tracking-wider text-slate-400">Modelo</label>
+                                    <input
+                                        type="text"
+                                        required
+                                        value={saleModelo}
+                                        onChange={(e) => setSaleModelo(e.target.value)}
+                                        placeholder="Ej. Sentra"
+                                        className="px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-900 outline-none focus:border-indigo-500"
+                                    />
+                                </div>
+                            </div>
+                            <div className="grid grid-cols-2 gap-3">
+                                <div className="flex flex-col gap-1">
+                                    <label className="text-[10px] font-black uppercase tracking-wider text-slate-400">Año</label>
+                                    <input
+                                        type="number"
+                                        required
+                                        min={1990}
+                                        max={2030}
+                                        value={saleAnio}
+                                        onChange={(e) => setSaleAnio(e.target.value)}
+                                        className="px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-900 outline-none focus:border-indigo-500"
+                                    />
+                                </div>
+                                <div className="flex flex-col gap-1">
+                                    <label className="text-[10px] font-black uppercase tracking-wider text-slate-400">Carrocería</label>
+                                    <select
+                                        value={saleTipo}
+                                        onChange={(e) => setSaleTipo(e.target.value)}
+                                        className="px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-900 outline-none focus:border-indigo-500 bg-white"
+                                    >
+                                        <option value="sedan">Sedán</option>
+                                        <option value="suv">SUV / Crossover</option>
+                                        <option value="hatchback">Hatchback</option>
+                                        <option value="camion">Camión / Pickup</option>
+                                        <option value="otro">Otro</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div className="grid grid-cols-2 gap-3">
+                                <div className="flex flex-col gap-1">
+                                    <label className="text-[10px] font-black uppercase tracking-wider text-slate-400">Precio de Venta</label>
+                                    <input
+                                        type="number"
+                                        required
+                                        min={1}
+                                        step="0.01"
+                                        value={salePrecio}
+                                        onChange={(e) => setSalePrecio(e.target.value)}
+                                        placeholder="210000"
+                                        className="px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-900 outline-none focus:border-indigo-500"
+                                    />
+                                </div>
+                                <div className="flex flex-col gap-1">
+                                    <label className="text-[10px] font-black uppercase tracking-wider text-slate-400">Fecha de Venta</label>
+                                    <input
+                                        type="date"
+                                        required
+                                        value={saleFecha}
+                                        onChange={(e) => setSaleFecha(e.target.value)}
+                                        className="px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-900 outline-none focus:border-indigo-500"
+                                    />
+                                </div>
+                            </div>
+                            <div className="flex justify-end gap-2 pt-2">
+                                <button
+                                    type="button"
+                                    onClick={() => setAddSaleClient(null)}
+                                    disabled={savingSale}
+                                    className="px-4 py-2 rounded-xl text-xs font-bold text-slate-500 hover:bg-slate-100"
+                                >
+                                    Cancelar
+                                </button>
+                                <button
+                                    type="submit"
+                                    disabled={savingSale}
+                                    className="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white text-xs font-black uppercase tracking-wider flex items-center gap-2"
+                                >
+                                    {savingSale && <Loader2 className="size-3.5 animate-spin" />}
+                                    Guardar Venta
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            )}
         </div>
     );
 }
